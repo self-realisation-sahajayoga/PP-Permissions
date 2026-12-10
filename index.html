@@ -20,6 +20,8 @@
       --accent-hover: #9a3412;
       --db: #4338ca;
       --db-hover: #3730a3;
+      --danger: #b91c1c;
+      --danger-hover: #991b1b;
     }
 
     * {
@@ -34,7 +36,6 @@
       line-height: 1.55;
     }
 
-    /* Top UI Query Support Banner (Not part of printable letter) */
     .top-query-banner {
       background: #1f2937;
       color: #ffffff;
@@ -45,7 +46,6 @@
       border-bottom: 2px solid var(--accent);
     }
 
-    /* Login Gate */
     .auth-screen {
       min-height: calc(100vh - 42px);
       display: flex;
@@ -80,12 +80,51 @@
       display: none !important;
     }
 
-    .app-container {
-      max-width: 1360px;
+    .workspace-shell {
+      max-width: 1640px;
       margin: 0 auto;
-      padding: 20px;
+      padding: 16px 20px 28px;
+    }
+
+    .tab-bar {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 10px 16px;
+      margin-bottom: 18px;
+      box-shadow: 0 2px 6px rgba(0, 0, 0, 0.03);
+    }
+
+    .tab-buttons {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+    }
+
+    .tab-btn {
+      padding: 8px 16px;
+      border-radius: 8px;
+      border: 1px solid var(--border);
+      background: #f9fafb;
+      color: #1f2937;
+      font-weight: 700;
+      font-size: 0.88rem;
+    }
+
+    .tab-btn.active {
+      background: var(--accent);
+      color: #ffffff;
+      border-color: var(--accent);
+    }
+
+    .app-container {
       display: grid;
-      grid-template-columns: 440px 1fr;
+      grid-template-columns: 420px 1fr;
       gap: 24px;
       align-items: start;
     }
@@ -94,9 +133,16 @@
       display: flex;
       flex-direction: column;
       gap: 20px;
+      min-width: 0;
     }
 
-    /* Control Panel */
+    .records-tab-view {
+      display: flex;
+      flex-direction: column;
+      gap: 18px;
+      min-width: 0;
+    }
+
     .panel {
       background: var(--card);
       border: 1px solid var(--border);
@@ -223,6 +269,14 @@
       color: var(--text);
     }
 
+    .row-edit-input {
+      padding: 5px 7px !important;
+      font-size: 0.78rem !important;
+      border-radius: 6px !important;
+      margin-bottom: 4px;
+      min-width: 135px;
+    }
+
     textarea {
       resize: vertical;
       min-height: 64px;
@@ -285,9 +339,28 @@
       background: var(--db-hover);
     }
 
+    .btn-excel {
+      background: #15803d;
+      color: #fff;
+    }
+
+    .btn-excel:hover:not(:disabled) {
+      background: #166534;
+    }
+
+    .btn-danger {
+      background: #fee2e2;
+      color: var(--danger);
+      border-color: #fca5a5;
+    }
+
+    .btn-danger:hover:not(:disabled) {
+      background: #fecaca;
+    }
+
     .btn-sm {
-      padding: 6px 10px;
-      font-size: 0.78rem;
+      padding: 5px 8px;
+      font-size: 0.75rem;
     }
 
     .btn-secondary {
@@ -298,6 +371,26 @@
 
     .btn-secondary:hover:not(:disabled) {
       background: #e5e7eb;
+    }
+
+    .btn-warn {
+      background: #fef3c7;
+      color: #92400e;
+      border-color: #f59e0b;
+    }
+
+    .btn-warn:hover:not(:disabled) {
+      background: #fde68a;
+    }
+
+    .btn-success {
+      background: #dcfce7;
+      color: #166534;
+      border-color: #4ade80;
+    }
+
+    .btn-success:hover:not(:disabled) {
+      background: #bbf7d0;
     }
 
     .btn-dev {
@@ -341,7 +434,6 @@
       display: block;
     }
 
-    /* Preview / Printable Sheet */
     .preview-wrapper {
       display: flex;
       justify-content: center;
@@ -359,8 +451,8 @@
       line-height: 1.52;
     }
 
-    /* Logo Header Block */
     .logo-header {
+      width: 100%;
       text-align: center;
       border-bottom: 2px solid #111827;
       padding-bottom: 10px;
@@ -368,33 +460,23 @@
     }
 
     .logo-lockup {
-      display: inline-flex;
+      display: flex;
       flex-direction: column;
       align-items: center;
       justify-content: center;
-      gap: 6px;
+      width: 100%;
     }
 
     .logo-img {
-      max-height: 64px;
-      max-width: 140px;
+      width: 100%;
+      max-width: 100%;
+      height: auto;
       object-fit: contain;
       display: none;
     }
 
     .logo-img.visible {
       display: block;
-    }
-
-    .jai-shri-mataji {
-      font-size: 16px;
-      font-weight: 700;
-      letter-spacing: 0.3px;
-      color: #000000;
-      border: 1.5px solid #111827;
-      border-radius: 999px;
-      padding: 2px 16px;
-      background: #fffbeb;
     }
 
     .meta-row {
@@ -462,7 +544,6 @@
       line-height: 1.8;
     }
 
-    /* No line when empty */
     .blank-fill {
       display: inline-block;
       border-bottom: none;
@@ -479,14 +560,12 @@
       min-width: 44px;
     }
 
-    /* No underline when filled */
     .filled-val {
       font-weight: 600;
       padding: 0 3px;
       border-bottom: none;
     }
 
-    /* Search & Saved Records Table Card */
     .records-card {
       background: var(--card);
       border: 1px solid var(--border);
@@ -501,25 +580,48 @@
       color: var(--accent);
     }
 
-    .centre-add-box {
-      background: #f9fafb;
-      border: 1px solid #e5e7eb;
-      border-radius: 10px;
-      padding: 14px;
+    .kpi-grid {
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      gap: 12px;
       margin-bottom: 14px;
     }
 
-    .centre-add-box h3 {
-      font-size: 0.92rem;
-      margin: 0 0 10px;
-      color: #111827;
+    .kpi-box {
+      background: #f9fafb;
+      border: 1px solid #e5e7eb;
+      border-radius: 10px;
+      padding: 12px 14px;
     }
 
-    .centre-grid {
-      display: grid;
-      grid-template-columns: repeat(3, 1fr);
-      gap: 8px;
-      margin-bottom: 10px;
+    .kpi-label {
+      font-size: 0.78rem;
+      color: var(--muted);
+      font-weight: 600;
+    }
+
+    .kpi-value {
+      font-size: 1.45rem;
+      font-weight: 700;
+      color: var(--accent);
+      margin-top: 2px;
+    }
+
+    .monthly-bars {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 10px;
+      margin-top: 8px;
+    }
+
+    .month-chip {
+      background: #eef2ff;
+      border: 1px solid #c7d2fe;
+      color: #1e1b4b;
+      border-radius: 8px;
+      padding: 6px 10px;
+      font-size: 0.78rem;
+      font-weight: 600;
     }
 
     .admin-grid {
@@ -527,7 +629,7 @@
       grid-template-columns: 1.3fr 1.3fr 1fr auto;
       gap: 8px;
       align-items: end;
-      margin-bottom: 10px;
+      margin-bottom: 14px;
     }
 
     .search-grid {
@@ -535,6 +637,43 @@
       grid-template-columns: repeat(4, 1fr);
       gap: 8px;
       margin-bottom: 10px;
+    }
+
+    .col-filter-grid {
+      display: grid;
+      grid-template-columns: repeat(5, 1fr);
+      gap: 8px;
+      background: #f9fafb;
+      border: 1px solid #e5e7eb;
+      border-radius: 10px;
+      padding: 10px;
+      margin-bottom: 12px;
+    }
+
+    .col-toggle-bar {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 6px;
+      align-items: center;
+      margin-bottom: 12px;
+      padding: 8px 10px;
+      background: #f8fafc;
+      border: 1px solid #e2e8f0;
+      border-radius: 8px;
+      font-size: 0.76rem;
+    }
+
+    .col-toggle-pill {
+      display: inline-flex;
+      align-items: center;
+      gap: 4px;
+      background: #ffffff;
+      border: 1px solid #cbd5e1;
+      border-radius: 999px;
+      padding: 3px 9px;
+      cursor: pointer;
+      font-weight: 600;
+      color: #1f2937;
     }
 
     .search-actions {
@@ -553,38 +692,112 @@
     table.records-table {
       width: 100%;
       border-collapse: collapse;
-      font-size: 0.85rem;
+      font-size: 0.8rem;
       background: #fff;
     }
 
     table.records-table th,
     table.records-table td {
-      padding: 8px 10px;
+      padding: 8px 8px;
       border-bottom: 1px solid #e5e7eb;
       text-align: left;
-      vertical-align: middle;
+      vertical-align: top;
     }
 
     table.records-table th {
       background: #f9fafb;
       font-weight: 700;
       color: #1f2937;
+      white-space: nowrap;
     }
 
     table.records-table tr:last-child td {
       border-bottom: none;
     }
 
+    .centre-col-cell {
+      min-width: 130px;
+      line-height: 1.4;
+    }
+
+    .detail-stack-cell {
+      min-width: 215px;
+      line-height: 1.45;
+      font-size: 0.77rem;
+    }
+
+    .detail-line {
+      margin-bottom: 4px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 6px;
+    }
+
+    .detail-line:last-child {
+      margin-bottom: 0;
+    }
+
+    .pin-only-cell {
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      min-width: 64px;
+      padding-top: 2px;
+    }
+
+    .map-pin-btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      width: 28px;
+      height: 28px;
+      border-radius: 8px;
+      background: #eff6ff;
+      border: 1px solid #93c5fd;
+      color: #1d4ed8;
+      font-size: 1rem;
+      text-decoration: none;
+      transition: background 0.15s ease;
+      flex-shrink: 0;
+    }
+
+    .map-pin-btn:hover {
+      background: #dbeafe;
+    }
+
+    .row-actions-stack {
+      display: flex;
+      flex-direction: column;
+      gap: 4px;
+      min-width: 122px;
+    }
+
+    .pdf-stack-col {
+      display: flex;
+      flex-direction: column;
+      gap: 4px;
+      min-width: 78px;
+    }
+
+    .pdf-stack-btn {
+      width: 100%;
+      padding: 4px 7px;
+      font-size: 0.72rem;
+      text-align: center;
+      white-space: nowrap;
+    }
+
     .received-cell {
       display: flex;
       flex-direction: column;
       gap: 6px;
-      min-width: 170px;
+      min-width: 145px;
     }
 
     .received-link {
       display: inline-block;
-      font-size: 0.78rem;
+      font-size: 0.75rem;
       font-weight: 700;
       color: #15803d;
       text-decoration: underline;
@@ -595,7 +808,7 @@
       align-items: center;
       justify-content: center;
       padding: 4px 8px;
-      font-size: 0.75rem;
+      font-size: 0.73rem;
       font-weight: 600;
       border-radius: 6px;
       border: 1px solid #cbd5e1;
@@ -612,6 +825,13 @@
       display: none;
     }
 
+    @media (max-width: 1100px) {
+      .kpi-grid,
+      .col-filter-grid {
+        grid-template-columns: repeat(2, 1fr);
+      }
+    }
+
     @media (max-width: 1024px) {
       .app-container {
         grid-template-columns: 1fr;
@@ -626,7 +846,6 @@
         padding: 18px;
       }
       .search-grid,
-      .centre-grid,
       .admin-grid {
         grid-template-columns: 1fr 1fr;
       }
@@ -638,10 +857,12 @@
       }
       .top-query-banner,
       .auth-screen,
+      .tab-bar,
       .panel,
-      .records-card {
+      .records-tab-view {
         display: none !important;
       }
+      .workspace-shell,
       .app-container,
       .right-column {
         display: block;
@@ -663,12 +884,10 @@
   </style>
 </head>
 <body>
-  <!-- Top UI Support Contact (Not inside the printable letter) -->
   <header class="top-query-banner">
     Dashrat Sabale - +91 99222 62271 - for any queries
   </header>
 
-  <!-- Login Screen (Email & Password Only) -->
   <section class="auth-screen" id="authScreen">
     <div class="auth-card">
       <h1>Login / लॉगिन</h1>
@@ -693,96 +912,131 @@
     </div>
   </section>
 
-  <!-- Main Generator & Table Workspace -->
-  <div class="app-container hidden" id="mainApp">
-    <!-- Left Controls -->
-    <aside class="panel">
-      <div class="user-bar">
+  <div class="workspace-shell hidden" id="mainApp">
+    <nav class="tab-bar" aria-label="Workspace Tabs">
+      <div class="tab-buttons">
+        <button type="button" class="tab-btn active" id="tabLetterBtn" data-tab="letter">Letter Generator</button>
+        <button type="button" class="tab-btn" id="tabRecordsBtn" data-tab="records">Records Table &amp; Dashboard</button>
+      </div>
+      <div class="user-bar" style="margin-bottom: 0;">
         <div>
           <span id="loggedInUserLabel">Logged in</span>
           <span id="userRoleBadge" class="role-badge role-user">User</span>
         </div>
         <button type="button" class="btn-secondary btn-sm" id="logoutBtn">Logout</button>
       </div>
+    </nav>
 
-      <div id="userExpiryNotice" class="status-note"></div>
+    <!-- TAB 1: LETTER GENERATOR -->
+    <div class="app-container" id="letterTabContainer">
+      <aside class="panel" id="editorPanel">
+        <div id="userExpiryNotice" class="status-note"></div>
 
-      <div class="panel-top-bar">
-        <div>
-          <h1 id="panelTitle">परवानगी पत्र जनरेटर</h1>
-          <p class="subtitle" id="panelSubtitle">पत्र निवडा व माहिती भरा. रिकामी जागा हाताने लिहिण्यासाठी कोरी राहील.</p>
+        <div class="panel-top-bar">
+          <div>
+            <h1 id="panelTitle">परवानगी पत्र जनरेटर</h1>
+            <p class="subtitle" id="panelSubtitle">पत्र निवडा व माहिती भरा. रिकामी जागा हाताने लिहिण्यासाठी कोरी राहील.</p>
+          </div>
         </div>
-      </div>
 
-      <div class="top-actions">
-        <button type="button" class="btn-primary btn-sm" id="downloadPdfTopBtn">PDF / प्रिंट</button>
-        <button type="button" class="btn-db btn-sm" id="saveSupabaseTopBtn">Save PDF</button>
-      </div>
-
-      <div class="form-group">
-        <label for="letterLang" id="langLabel">पत्र भाषा निवडा (Letter Language)</label>
-        <select id="letterLang">
-          <option value="mr">मराठी (Marathi)</option>
-          <option value="hi">हिन्दी (Hindi)</option>
-          <option value="en">English (इंग्रजी)</option>
-        </select>
-      </div>
-
-      <div class="form-group">
-        <label for="letterType" id="typeLabel">१. पत्र प्रकार निवडा (Select Letter)</label>
-        <select id="letterType">
-          <option value="speaker">स्पीकर व रॅली परवाना (Speaker & Rally Permission)</option>
-          <option value="flex">डिजीटल बोर्ड / फ्लेक्स परवाना (Flex Permission)</option>
-          <option value="ground">मैदान / हॉल / कार्यालय परवाना (Ground Permission)</option>
-        </select>
-      </div>
-
-      <div class="form-group">
-        <label for="logoUpload" id="logoLabel">लोगो चित्र निवडा (Choose Logo Image)</label>
-        <div class="input-with-btn">
-          <input type="file" id="logoUpload" accept="image/*" />
-          <button type="button" class="btn-secondary" id="resetLogoBtn" title="फक्त जय श्री माताजी लोगो ठेवा">काढा</button>
+        <div class="top-actions">
+          <button type="button" class="btn-primary btn-sm" id="downloadPdfTopBtn">PDF / प्रिंट</button>
+          <button type="button" class="btn-db btn-sm" id="saveSupabaseTopBtn">Save PDF</button>
         </div>
-        <div class="hint" id="logoHint">लोगोमध्ये <strong>॥ जय श्री माताजी ॥</strong> समाविष्ट आहे; इतर लोगो फाइलही निवडता येईल किंवा <code>logo.png</code> वापरता येईल.</div>
-      </div>
 
-      <hr class="section-divider" />
-
-      <label id="dateSectionLabel">दिनांक (Letter Date)</label>
-      <div class="grid-3 form-group">
-        <div class="date-cell-with-btn">
-          <input type="text" id="letterDay" placeholder="दिन (DD)" maxlength="2" />
-          <button type="button" class="btn-dev btn-dev-xs" data-target="letterDay" title="देवनागरीत बदला">→ देवनागरी</button>
+        <div class="form-group">
+          <label for="letterLang" id="langLabel">पत्र भाषा निवडा (Letter Language)</label>
+          <select id="letterLang">
+            <option value="mr">मराठी (Marathi)</option>
+            <option value="hi">हिन्दी (Hindi)</option>
+            <option value="en">English (इंग्रजी)</option>
+          </select>
         </div>
-        <div class="date-cell-with-btn">
-          <input type="text" id="letterMonth" placeholder="माह (MM)" maxlength="2" />
-          <button type="button" class="btn-dev btn-dev-xs" data-target="letterMonth" title="देवनागरीत बदला">→ देवनागरी</button>
+
+        <div class="form-group">
+          <label for="letterType" id="typeLabel">१. पत्र प्रकार निवडा (Select Letter)</label>
+          <select id="letterType">
+            <option value="speaker">स्पीकर व रॅली परवाना (Speaker & Rally Permission)</option>
+            <option value="flex">डिजीटल बोर्ड / फ्लेक्स परवाना (Flex Permission)</option>
+            <option value="ground">मैदान / हॉल / कार्यालय परवाना (Ground Permission)</option>
+          </select>
         </div>
-        <div class="date-cell-with-btn">
-          <input type="text" id="letterYear" placeholder="२०__" maxlength="4" />
-          <button type="button" class="btn-dev btn-dev-xs" data-target="letterYear" title="देवनागरीत बदला">→ देवनागरी</button>
+
+        <div class="form-group">
+          <label for="logoUpload" id="logoLabel">लोगो चित्र निवडा (Choose Logo Image)</label>
+          <div class="input-with-btn">
+            <input type="file" id="logoUpload" accept="image/*" />
+            <button type="button" class="btn-secondary" id="resetLogoBtn" title="डिफॉल्ट logo.png पुन्हा ठेवा">डिफॉल्ट logo.png</button>
+          </div>
+          <div class="hint" id="logoHint">डिफॉल्ट <code>logo.png</code> लोगो वापरला जातो; नवीन लोगो फाइल अपलोडही करता येईल.</div>
         </div>
-      </div>
 
-      <div id="dynamicFields"></div>
+        <hr class="section-divider" />
 
-      <div class="btn-row">
-        <button type="button" class="btn-primary" id="downloadPdfBottomBtn" style="flex: 1;">PDF तयार करा / प्रिंट</button>
-        <button type="button" class="btn-db" id="saveSupabaseBottomBtn">Save PDF</button>
-        <button type="button" class="btn-secondary" id="clearFieldsBtn">सर्व रिकामे करा</button>
-      </div>
+        <label id="dateSectionLabel">दिनांक (Letter Date)</label>
+        <div class="grid-3 form-group">
+          <div class="date-cell-with-btn">
+            <input type="text" id="letterDay" placeholder="दिन (DD)" maxlength="2" />
+            <button type="button" class="btn-dev btn-dev-xs" data-target="letterDay" title="देवनागरीत बदला">→ देवनागरी</button>
+          </div>
+          <div class="date-cell-with-btn">
+            <input type="text" id="letterMonth" placeholder="माह (MM)" maxlength="2" />
+            <button type="button" class="btn-dev btn-dev-xs" data-target="letterMonth" title="देवनागरीत बदला">→ देवनागरी</button>
+          </div>
+          <div class="date-cell-with-btn">
+            <input type="text" id="letterYear" placeholder="२०__" maxlength="4" />
+            <button type="button" class="btn-dev btn-dev-xs" data-target="letterYear" title="देवनागरीत बदला">→ देवनागरी</button>
+          </div>
+        </div>
 
-      <div class="status-note" id="shareStatusNote"></div>
-    </aside>
+        <div id="dynamicFields"></div>
 
-    <!-- Right Column: Letter Preview + Search & Records Table + Admin User Expiry -->
-    <main class="right-column">
-      <div class="preview-wrapper">
-        <article class="letter-sheet" id="letterPreview"></article>
-      </div>
+        <div class="btn-row">
+          <button type="button" class="btn-primary" id="downloadPdfBottomBtn" style="flex: 1;">PDF तयार करा / प्रिंट</button>
+          <button type="button" class="btn-db" id="saveSupabaseBottomBtn">Save PDF</button>
+          <button type="button" class="btn-secondary" id="clearFieldsBtn">सर्व रिकामे करा</button>
+        </div>
+
+        <div class="status-note" id="shareStatusNote"></div>
+      </aside>
+
+      <main class="right-column">
+        <div class="preview-wrapper">
+          <article class="letter-sheet" id="letterPreview"></article>
+        </div>
+      </main>
+    </div>
+
+    <!-- TAB 2: RECORDS TABLE & DASHBOARD -->
+    <div class="records-tab-view hidden" id="recordsTabContainer">
+      <section class="records-card" id="dashboardSection">
+        <h2>Programs Dashboard</h2>
+        <div class="kpi-grid">
+          <div class="kpi-box">
+            <div class="kpi-label">Total Programs / Records</div>
+            <div class="kpi-value" id="kpiTotalPrograms">0</div>
+          </div>
+          <div class="kpi-box">
+            <div class="kpi-label">Received Permissions Uploaded</div>
+            <div class="kpi-value" id="kpiReceivedCount">0</div>
+          </div>
+          <div class="kpi-box">
+            <div class="kpi-label">Speaker / Rally Letters</div>
+            <div class="kpi-value" id="kpiSpeakerCount">0</div>
+          </div>
+          <div class="kpi-box">
+            <div class="kpi-label">Ground &amp; Flex Letters</div>
+            <div class="kpi-value" id="kpiGroundFlexCount">0</div>
+          </div>
+        </div>
+        <div style="font-size: 0.82rem; font-weight: 700; color: #1f2937;">Programs Every Month (Month / Year)</div>
+        <div class="monthly-bars" id="monthlyBreakdownList">
+          <span class="month-chip">No monthly data yet</span>
+        </div>
+      </section>
 
       <section class="records-card hidden" id="adminExpirySection">
-        <h2>Admin — User Login Expiry & Renewal</h2>
+        <h2>Admin — User Login Expiry &amp; Row Re-edit Approvals</h2>
         <div class="admin-grid">
           <div>
             <label for="adminTargetUserId">User ID (UUID)</label>
@@ -821,28 +1075,7 @@
       </section>
 
       <section class="records-card" id="recordsSection">
-        <h2>Saved Permission PDFs — Search & Table</h2>
-
-        <div class="centre-add-box">
-          <h3>Established Centre Near It (स्थापित केंद्राची माहिती)</h3>
-          <div class="centre-grid">
-            <div>
-              <label for="centreLocationPin">Location Pin</label>
-              <input type="text" id="centreLocationPin" placeholder="Google Maps Pin / Link / Code" />
-            </div>
-            <div>
-              <label for="centreAddress">Centre Address</label>
-              <input type="text" id="centreAddress" placeholder="केंद्राचा पत्ता" />
-            </div>
-            <div>
-              <label for="centreContact">Centre Contact</label>
-              <input type="text" id="centreContact" placeholder="संपर्क क्रमांक" />
-            </div>
-          </div>
-          <div class="search-actions" style="margin-bottom: 0;">
-            <button type="button" class="btn-db btn-sm" id="addCentreToSupabaseBtn">Add Established Centre to Supabase</button>
-          </div>
-        </div>
+        <h2>Saved Permission PDFs &amp; Stay / Realisation / Centre Details</h2>
 
         <div class="search-grid">
           <div>
@@ -863,38 +1096,75 @@
           </div>
         </div>
 
+        <div class="col-filter-grid">
+          <div>
+            <label for="colFilterStayLoc">Filter Vol Stay Loc</label>
+            <input type="text" id="colFilterStayLoc" placeholder="Stay location..." />
+          </div>
+          <div>
+            <label for="colFilterRealLoc">Filter Realisation Loc</label>
+            <input type="text" id="colFilterRealLoc" placeholder="Realisation loc..." />
+          </div>
+          <div>
+            <label for="colFilterStayAddr">Filter Vol Stay Addr</label>
+            <input type="text" id="colFilterStayAddr" placeholder="Stay address..." />
+          </div>
+          <div>
+            <label for="colFilterRealAddr">Filter Realisation Addr</label>
+            <input type="text" id="colFilterRealAddr" placeholder="Realisation addr..." />
+          </div>
+          <div>
+            <label for="colFilterCentre">Filter Contact / Centre</label>
+            <input type="text" id="colFilterCentre" placeholder="Contact or centre..." />
+          </div>
+        </div>
+
+        <div class="col-toggle-bar" id="columnToggleBar">
+          <strong>Show / Hide Columns:</strong>
+        </div>
+
         <div class="search-actions">
           <button type="button" class="btn-db btn-sm" id="searchRecordsBtn">Search PDF</button>
           <button type="button" class="btn-primary btn-sm" id="displayTableBtn">Display Table</button>
           <button type="button" class="btn-secondary btn-sm" id="resetSearchBtn">Reset Filter</button>
+          <button type="button" class="btn-warn btn-sm" id="hideCheckedRowsBtn">Hide Selected Rows</button>
+          <button type="button" class="btn-secondary btn-sm" id="showAllRowsBtn">Show Hidden Rows (<span id="hiddenRowsCount">0</span>)</button>
+          <button type="button" class="btn-danger btn-sm" id="deleteCheckedRowsBtn">Delete Selected Rows</button>
+          <button type="button" class="btn-excel btn-sm" id="exportExcelBtn">Download Excel (.xls)</button>
         </div>
 
         <div class="hint" style="margin-bottom: 8px;">
-          Received Permission: Scanned PDF or Image allowed, max size <strong>1 MB</strong>. Uploaded received permission is displayed to everybody in the table.
+          All table columns are editable inline in the table itself on the <strong>1st edit</strong> except <strong>PDF</strong> (edited in the main page via <strong>sp pdf</strong>, <strong>gnd pdf</strong>, or <strong>flx pdf</strong>). Any further edits after the 1st edit require <strong>Request Edit</strong> and <strong>Admin</strong> approval.
         </div>
 
         <div class="status-note" id="tableStatusNote"></div>
 
         <div class="table-wrap">
-          <table class="records-table">
+          <table class="records-table" id="mainRecordsTable">
             <thead>
-              <tr>
-                <th>Program Date</th>
-                <th>Police Station</th>
-                <th>Program Place</th>
-                <th>PDF</th>
-                <th>Received Permission (Max 1 MB)</th>
+              <tr id="recordsTableHeadRow">
+                <th data-col="select"><input type="checkbox" id="selectAllRowsChk" title="Select all visible rows" /></th>
+                <th data-col="prog_date">Program Date</th>
+                <th data-col="police_station">Police Station</th>
+                <th data-col="prog_place">Program Place</th>
+                <th data-col="stay_loc">Vol Stay Location</th>
+                <th data-col="real_loc">Realisation Location</th>
+                <th data-col="stay_addr">Vol Stay Address</th>
+                <th data-col="real_addr">Realisation Address</th>
+                <th data-col="centre_info">Follow up contact, Centre address, centre location pin, centre contact, Edit / Request Edit</th>
+                <th data-col="pdf">PDF</th>
+                <th data-col="received">Received Permission (≤1 MB)</th>
               </tr>
             </thead>
             <tbody id="recordsTableBody">
               <tr>
-                <td colspan="5" style="text-align: center; color: #6b7280;">Click "Display Table" or "Search PDF" to load records.</td>
+                <td colspan="11" style="text-align: center; color: #6b7280;">Click "Display Table" or "Search PDF" to load records.</td>
               </tr>
             </tbody>
           </table>
         </div>
       </section>
-    </main>
+    </div>
   </div>
 
   <script>
@@ -903,7 +1173,8 @@
     const ADMIN_EMAIL = "selfrealisationsahajayoga@gmail.com";
     const SAVE_PDF_PASSWORD = "Save@123#";
     const PDF_BUCKET = "permission-pdfs";
-    const MAX_RECEIVED_BYTES = 1024 * 1024; // 1 MB
+    const MAX_RECEIVED_BYTES = 1024 * 1024;
+    const DEFAULT_LOGO_PATH = "logo.png";
 
     const DEFAULT_SIGNATORY_BY_LANG = {
       mr: "दशरथ साबळे",
@@ -911,8 +1182,27 @@
       en: "Dashrat Sabale"
     };
 
+    const COLUMN_DEFS = [
+      { key: "prog_date", label: "Program Date" },
+      { key: "police_station", label: "Police Station" },
+      { key: "prog_place", label: "Program Place" },
+      { key: "stay_loc", label: "Vol Stay Location" },
+      { key: "real_loc", label: "Realisation Location" },
+      { key: "stay_addr", label: "Vol Stay Address" },
+      { key: "real_addr", label: "Realisation Address" },
+      { key: "centre_info", label: "Follow-up & Centre" },
+      { key: "pdf", label: "PDF" },
+      { key: "received", label: "Received Permission" }
+    ];
+
     const authScreenEl = document.getElementById("authScreen");
     const mainAppEl = document.getElementById("mainApp");
+    const tabLetterBtn = document.getElementById("tabLetterBtn");
+    const tabRecordsBtn = document.getElementById("tabRecordsBtn");
+    const letterTabContainer = document.getElementById("letterTabContainer");
+    const recordsTabContainer = document.getElementById("recordsTabContainer");
+
+    const editorPanelEl = document.getElementById("editorPanel");
     const authEmailInput = document.getElementById("authEmailInput");
     const authPasswordInput = document.getElementById("authPasswordInput");
     const loginBtn = document.getElementById("loginBtn");
@@ -944,20 +1234,34 @@
     const clearFieldsBtn = document.getElementById("clearFieldsBtn");
     const shareStatusNote = document.getElementById("shareStatusNote");
 
-    const centreLocationPinEl = document.getElementById("centreLocationPin");
-    const centreAddressEl = document.getElementById("centreAddress");
-    const centreContactEl = document.getElementById("centreContact");
-    const addCentreToSupabaseBtn = document.getElementById("addCentreToSupabaseBtn");
-
     const searchMonthEl = document.getElementById("searchMonth");
     const searchYearEl = document.getElementById("searchYear");
     const searchPoliceStationEl = document.getElementById("searchPoliceStation");
     const searchPlaceEl = document.getElementById("searchPlace");
+    const colFilterStayLocEl = document.getElementById("colFilterStayLoc");
+    const colFilterRealLocEl = document.getElementById("colFilterRealLoc");
+    const colFilterStayAddrEl = document.getElementById("colFilterStayAddr");
+    const colFilterRealAddrEl = document.getElementById("colFilterRealAddr");
+    const colFilterCentreEl = document.getElementById("colFilterCentre");
+    const columnToggleBar = document.getElementById("columnToggleBar");
+
     const searchRecordsBtn = document.getElementById("searchRecordsBtn");
     const displayTableBtn = document.getElementById("displayTableBtn");
     const resetSearchBtn = document.getElementById("resetSearchBtn");
+    const hideCheckedRowsBtn = document.getElementById("hideCheckedRowsBtn");
+    const showAllRowsBtn = document.getElementById("showAllRowsBtn");
+    const hiddenRowsCountEl = document.getElementById("hiddenRowsCount");
+    const deleteCheckedRowsBtn = document.getElementById("deleteCheckedRowsBtn");
+    const exportExcelBtn = document.getElementById("exportExcelBtn");
+    const selectAllRowsChk = document.getElementById("selectAllRowsChk");
     const recordsTableBody = document.getElementById("recordsTableBody");
     const tableStatusNote = document.getElementById("tableStatusNote");
+
+    const kpiTotalProgramsEl = document.getElementById("kpiTotalPrograms");
+    const kpiReceivedCountEl = document.getElementById("kpiReceivedCount");
+    const kpiSpeakerCountEl = document.getElementById("kpiSpeakerCount");
+    const kpiGroundFlexCountEl = document.getElementById("kpiGroundFlexCount");
+    const monthlyBreakdownListEl = document.getElementById("monthlyBreakdownList");
 
     const sbClient = window.supabase
       ? window.supabase.createClient(SUPABASE_URL, SUPABASE_ANON_KEY)
@@ -966,9 +1270,62 @@
     let currentSession = null;
     let isCurrentUserAdmin = false;
     let isUserAccessExpired = false;
-    let customLogoDataUrl = "";
+    let currentLogoSrc = DEFAULT_LOGO_PATH;
     let loadedRecords = [];
     let managedUsers = [];
+    const editingRowIds = new Set();
+    const hiddenRowIds = new Set();
+    const checkedRowIds = new Set();
+    const hiddenColumnKeys = new Set();
+
+    function switchWorkspaceTab(tabName) {
+      const isRecords = tabName === "records";
+      letterTabContainer.classList.toggle("hidden", isRecords);
+      recordsTabContainer.classList.toggle("hidden", !isRecords);
+      tabLetterBtn.classList.toggle("active", !isRecords);
+      tabRecordsBtn.classList.toggle("active", isRecords);
+      if (isRecords) {
+        updateDashboardMetrics(loadedRecords);
+        renderRecordsTable(filterRecordsLocally(loadedRecords, getCurrentSearchFilters()));
+      }
+    }
+
+    tabLetterBtn.addEventListener("click", () => switchWorkspaceTab("letter"));
+    tabRecordsBtn.addEventListener("click", () => switchWorkspaceTab("records"));
+
+    function buildColumnToggleControls() {
+      const pills = COLUMN_DEFS.map((col) => {
+        const checked = !hiddenColumnKeys.has(col.key) ? "checked" : "";
+        return `
+          <label class="col-toggle-pill">
+            <input type="checkbox" class="col-vis-chk" data-col="${col.key}" ${checked} />
+            <span>${escapeHtml(col.label)}</span>
+          </label>
+        `;
+      }).join("");
+      columnToggleBar.innerHTML = `<strong>Show / Hide Columns:</strong> ${pills}`;
+      columnToggleBar.querySelectorAll(".col-vis-chk").forEach((chk) => {
+        chk.addEventListener("change", () => {
+          const colKey = chk.getAttribute("data-col");
+          if (!colKey) return;
+          if (chk.checked) {
+            hiddenColumnKeys.delete(colKey);
+          } else {
+            hiddenColumnKeys.add(colKey);
+          }
+          renderRecordsTable(filterRecordsLocally(loadedRecords, getCurrentSearchFilters()));
+        });
+      });
+    }
+
+    function applyColumnVisibilityToTable() {
+      document.querySelectorAll("#mainRecordsTable [data-col]").forEach((el) => {
+        const key = el.getAttribute("data-col");
+        if (key && key !== "select") {
+          el.classList.toggle("hidden", hiddenColumnKeys.has(key));
+        }
+      });
+    }
 
     function showAuthStatus(msg) {
       authStatusNote.textContent = msg;
@@ -993,7 +1350,6 @@
     function setAccessControlsEnabled(enabled) {
       saveSupabaseTopBtn.disabled = !enabled;
       saveSupabaseBottomBtn.disabled = !enabled;
-      addCentreToSupabaseBtn.disabled = !enabled;
       downloadPdfTopBtn.disabled = !enabled;
       downloadPdfBottomBtn.disabled = !enabled;
     }
@@ -1008,7 +1364,7 @@
         userRoleBadge.textContent = "Admin";
         userRoleBadge.className = "role-badge role-admin";
         adminExpirySection.classList.remove("hidden");
-        userExpiryNotice.textContent = "Admin Account: You can set and renew user login expiry dates.";
+        userExpiryNotice.textContent = "Admin Account: You can manage user expiry and approve row re-edit requests.";
         userExpiryNotice.classList.add("visible");
         setAccessControlsEnabled(true);
         await fetchManagedUsers();
@@ -1210,6 +1566,7 @@
       }
       authScreenEl.classList.add("hidden");
       mainAppEl.classList.remove("hidden");
+      switchWorkspaceTab("letter");
       await fetchAndRenderRecords({});
     }
 
@@ -1222,6 +1579,9 @@
       }
       currentSession = null;
       isCurrentUserAdmin = false;
+      editingRowIds.clear();
+      hiddenRowIds.clear();
+      checkedRowIds.clear();
       mainAppEl.classList.add("hidden");
       authScreenEl.classList.remove("hidden");
       authPasswordInput.value = "";
@@ -1238,28 +1598,19 @@
       }
     })();
 
-    const probeImg = new Image();
-    probeImg.onload = () => {
-      if (!customLogoDataUrl) {
-        customLogoDataUrl = "logo.png";
-        render();
-      }
-    };
-    probeImg.src = "logo.png";
-
     logoUploadEl.addEventListener("change", (e) => {
       const file = e.target.files?.[0];
       if (!file) return;
       const reader = new FileReader();
       reader.onload = () => {
-        customLogoDataUrl = String(reader.result || "");
+        currentLogoSrc = String(reader.result || DEFAULT_LOGO_PATH);
         render();
       };
       reader.readAsDataURL(file);
     });
 
     resetLogoBtn.addEventListener("click", () => {
-      customLogoDataUrl = "";
+      currentLogoSrc = DEFAULT_LOGO_PATH;
       logoUploadEl.value = "";
       render();
     });
@@ -1272,7 +1623,8 @@
         langLabel: "पत्र भाषा निवडा (Letter Language)",
         typeLabel: "१. पत्र प्रकार निवडा (Select Letter)",
         logoLabel: "लोगो चित्र निवडा (Choose Logo Image)",
-        logoHint: "लोगोमध्ये <strong>॥ जय श्री माताजी ॥</strong> समाविष्ट आहे; इतर लोगो फाइलही निवडता येईल किंवा <code>logo.png</code> वापरता येईल.",
+        logoResetBtn: "डिफॉल्ट logo.png",
+        logoHint: "डिफॉल्ट <code>logo.png</code> लोगो वापरला जातो; नवीन लोगो फाइल अपलोडही करता येईल.",
         dateSectionLabel: "दिनांक (Letter Date)",
         dayPh: "दिन (DD)",
         monthPh: "माह (MM)",
@@ -1281,7 +1633,6 @@
         pdfTop: "PDF / प्रिंट",
         pdfBottom: "PDF तयार करा / प्रिंट",
         clearBtn: "सर्व रिकामे करा",
-        emblem: "॥ जय श्री माताजी ॥",
         types: {
           speaker: "स्पीकर व रॅली परवाना (Speaker & Rally Permission)",
           flex: "डिजीटल बोर्ड / फ्लेक्स परवाना (Flex Permission)",
@@ -1327,7 +1678,8 @@
         langLabel: "पत्र भाषा चुनें (Letter Language)",
         typeLabel: "१. पत्र प्रकार चुनें (Select Letter)",
         logoLabel: "लोगो चित्र चुनें (Choose Logo Image)",
-        logoHint: "लोगो में <strong>॥ जय श्री माताजी ॥</strong> शामिल है; अन्य लोगो फ़ाइल भी चुन सकते हैं या <code>logo.png</code> रख सकते हैं।",
+        logoResetBtn: "डिफ़ॉल्ट logo.png",
+        logoHint: "डिफ़ॉल्ट <code>logo.png</code> लोगो उपयोग किया जाता है; नया लोगो फ़ाइल अपलोड भी कर सकते हैं।",
         dateSectionLabel: "दिनांक (Letter Date)",
         dayPh: "दिन (DD)",
         monthPh: "माह (MM)",
@@ -1336,7 +1688,6 @@
         pdfTop: "PDF / प्रिंट",
         pdfBottom: "PDF बनाएं / प्रिंट",
         clearBtn: "सभी खाली करें",
-        emblem: "॥ जय श्री माताजी ॥",
         types: {
           speaker: "स्पीकर व रैली अनुमति (Speaker & Rally Permission)",
           flex: "डिजिटल बोर्ड / फ्लेक्स अनुमति (Flex Permission)",
@@ -1382,7 +1733,8 @@
         langLabel: "Letter Language",
         typeLabel: "1. Select Letter Type",
         logoLabel: "Choose Logo Image",
-        logoHint: "Logo lockup includes <strong>॥ जय श्री माताजी ॥</strong>; you can also choose another logo file or place <code>logo.png</code>.",
+        logoResetBtn: "Default logo.png",
+        logoHint: "Uses default <code>logo.png</code> in the app folder; you can also upload a custom logo image.",
         dateSectionLabel: "Letter Date",
         dayPh: "Day (DD)",
         monthPh: "Month (MM)",
@@ -1391,7 +1743,6 @@
         pdfTop: "PDF / Print",
         pdfBottom: "Generate PDF / Print",
         clearBtn: "Clear All",
-        emblem: "॥ जय श्री माताजी ॥",
         types: {
           speaker: "Speaker & Rally Permission",
           flex: "Digital Board / Flex Permission",
@@ -1606,6 +1957,7 @@
       document.getElementById("langLabel").textContent = s.langLabel;
       document.getElementById("typeLabel").textContent = s.typeLabel;
       document.getElementById("logoLabel").textContent = s.logoLabel;
+      resetLogoBtn.textContent = s.logoResetBtn;
       document.getElementById("logoHint").innerHTML = s.logoHint;
       document.getElementById("dateSectionLabel").textContent = s.dateSectionLabel;
 
@@ -1716,18 +2068,16 @@
       return `${d} / ${m} / ${y}`;
     }
 
-    function renderLogoHeader() {
-      const lang = getLang();
-      const s = uiStrings[lang];
-      const imgHtml = customLogoDataUrl
-        ? `<img src="${customLogoDataUrl}" alt="Logo" class="logo-img visible" />`
+    function renderLogoHeader(logoUrlOverride = null) {
+      const activeLogo = logoUrlOverride !== null ? logoUrlOverride : currentLogoSrc;
+      const imgHtml = activeLogo
+        ? `<img src="${escapeHtml(activeLogo)}" alt="Logo" class="logo-img visible" onerror="this.style.display='none'" />`
         : "";
 
       return `
         <header class="logo-header">
           <div class="logo-lockup">
             ${imgHtml}
-            <div class="jai-shri-mataji">${s.emblem}</div>
           </div>
         </header>
       `;
@@ -2128,7 +2478,7 @@
         <p class="body-para">महोदय,</p>
 
         <p class="body-para">
-          वरील विषयास अनुसरून कारणे विनंती अर्ज करतो की, आपल्या शहरामध्ये / गावामध्ये दि. ${evDate} वार : ${blankOrValue("eventWeekday")} सायं. ${blankOrValue("eventTime", "short")} वा. परमपूज्य श्रीमाताजी निर्मलादेवी प्रणित, सहजयोग ध्यान धारणा व आत्मसाक्षात्काराचा कार्यक्रम घेणे आहे. तरी आम्हाला दि. ${reqDate} वार : ${blankOrValue("reqWeekday")} ठिकाण : ${blankOrValue("venue", "wide")} मिळावे, ही नम्र विनंती.
+          वरील विषयास अनुसरून कारणे विनंती अर्ज करतो की, आपल्या शहरामध्ये / गावामध्ये दि. ${evDate} वारः ${blankOrValue("eventWeekday")} सायं. ${blankOrValue("eventTime", "short")} वा. परमपूज्य श्रीमाताजी निर्मलादेवी प्रणित, सहजयोग ध्यान धारणा व आत्मसाक्षात्काराचा कार्यक्रम आपल्या शहरातील / गावातील ${blankOrValue("venue", "wide")} याठिकाणी आयोजित केलेला आहे. तरी आम्हाला आपल्या शहरामध्ये / गावामध्ये परमपूज्य श्रीमाताजी निर्मलादेवी यांचे दि. ${reqDate} वारः ${blankOrValue("reqWeekday")} ठिकाण : ${blankOrValue("venue", "wide")} मिळावे, ही नम्र विनंती.
         </p>
 
         <div style="margin-top: 12px;">
@@ -2147,47 +2497,6 @@
       `;
     }
 
-    function renderLetterHtmlForData(lang, type, dataObj, logoUrl) {
-      const prevLang = letterLangEl.value;
-      const prevType = letterTypeEl.value;
-      const prevLogo = customLogoDataUrl;
-
-      const tempInputs = {};
-      document.querySelectorAll(".panel input[type='text'], .panel textarea").forEach((el) => {
-        tempInputs[el.id] = el.value;
-      });
-
-      letterLangEl.value = lang || "mr";
-      letterTypeEl.value = type || "speaker";
-      customLogoDataUrl = logoUrl || "";
-
-      const applyMap = (mapObj) => {
-        Object.entries(mapObj || {}).forEach(([k, v]) => {
-          const el = document.getElementById(k);
-          if (el) el.value = v;
-        });
-      };
-
-      applyMap(dataObj?.letterDate);
-      buildFormInputs();
-      applyMap(dataObj?.fields);
-
-      let html = "";
-      if (letterTypeEl.value === "speaker") html = renderSpeakerLetter();
-      else if (letterTypeEl.value === "flex") html = renderFlexLetter();
-      else html = renderGroundLetter();
-
-      letterLangEl.value = prevLang;
-      letterTypeEl.value = prevType;
-      customLogoDataUrl = prevLogo;
-      applyMap(tempInputs);
-      buildFormInputs();
-      applyMap(tempInputs);
-      render();
-
-      return html;
-    }
-
     function render() {
       const type = letterTypeEl.value;
       if (type === "speaker") {
@@ -2197,6 +2506,48 @@
       } else {
         previewEl.innerHTML = renderGroundLetter();
       }
+    }
+
+    function loadRecordIntoMainEditor(rec, targetLetterType) {
+      switchWorkspaceTab("letter");
+      const prevLang = getLang();
+      const targetLang = rec.lang || prevLang || "mr";
+      letterLangEl.value = targetLang;
+      syncStaticUiLabels();
+
+      letterTypeEl.value = targetLetterType || rec.letter_type || "speaker";
+      buildFormInputs(prevLang);
+
+      const ld = rec.form_data?.letterDate || {};
+      if (document.getElementById("letterDay")) document.getElementById("letterDay").value = ld.letterDay || "";
+      if (document.getElementById("letterMonth")) document.getElementById("letterMonth").value = ld.letterMonth || "";
+      if (document.getElementById("letterYear")) document.getElementById("letterYear").value = ld.letterYear || "";
+
+      const savedFields = rec.form_data?.fields || {};
+      Object.entries(savedFields).forEach(([k, v]) => {
+        const el = document.getElementById(k);
+        if (el) el.value = v || "";
+      });
+
+      if (!savedFields.policeStation && rec.police_station && document.getElementById("policeStation")) {
+        document.getElementById("policeStation").value = rec.police_station;
+      }
+      if (!savedFields.venue && rec.place_name && document.getElementById("venue")) {
+        document.getElementById("venue").value = rec.place_name;
+      }
+      if (!savedFields.eventDay && rec.event_day && document.getElementById("eventDay")) {
+        document.getElementById("eventDay").value = rec.event_day;
+      }
+      if (!savedFields.eventMonth && rec.event_month && document.getElementById("eventMonth")) {
+        document.getElementById("eventMonth").value = rec.event_month;
+      }
+      if (!savedFields.eventYear && rec.event_year && document.getElementById("eventYear")) {
+        document.getElementById("eventYear").value = rec.event_year;
+      }
+
+      render();
+      editorPanelEl.scrollIntoView({ behavior: "smooth", block: "start" });
+      showStatus(`Loaded "${targetLetterType}" into main editor for editing & PDF export.`);
     }
 
     function collectCurrentFormSnapshot() {
@@ -2226,16 +2577,35 @@
         event_year: eventYear,
         police_station: fields.policeStation || "",
         place_name: fields.venue || "",
-        centre_location_pin: centreLocationPinEl.value.trim(),
-        centre_address: centreAddressEl.value.trim(),
-        centre_contact: centreContactEl.value.trim(),
         form_data: {
           letterDate,
           fields,
-          establishedCentre: {
-            locationPin: centreLocationPinEl.value.trim(),
-            address: centreAddressEl.value.trim(),
-            contact: centreContactEl.value.trim()
+          rowDetails: {
+            programDate: dateStr,
+            policeStation: fields.policeStation || "",
+            programPlace: fields.venue || "",
+            volStayLocation: "",
+            realisationLocation: "",
+            volStayAddress: "",
+            realisationAddress: "",
+            followupContact: "",
+            centreAddress: "",
+            centreLocationPin: "",
+            centreContact: "",
+            editedOnce: {
+              programDate: false,
+              policeStation: false,
+              programPlace: false,
+              volStayLocation: false,
+              realisationLocation: false,
+              volStayAddress: false,
+              realisationAddress: false,
+              followupContact: false,
+              centreAddress: false,
+              centreLocationPin: false,
+              centreContact: false
+            },
+            reeditStatus: "none"
           }
         }
       };
@@ -2243,30 +2613,79 @@
 
     async function generatePdfBlobFromElement(element) {
       if (!window.html2pdf) {
-        throw new Error("html2pdf library not loaded.");
+        return null;
       }
-      const worker = window.html2pdf()
-        .set({
-          margin: [8, 8, 8, 8],
-          filename: "permission-letter.pdf",
-          image: { type: "jpeg", quality: 0.96 },
-          html2canvas: { scale: 2, useCORS: true },
-          jsPDF: { unit: "mm", format: "a4", orientation: "portrait" }
-        })
-        .from(element);
-      return await worker.outputPdf("blob");
+      try {
+        const worker = window.html2pdf()
+          .set({
+            margin: [8, 8, 8, 8],
+            filename: "permission-letter.pdf",
+            image: { type: "jpeg", quality: 0.92 },
+            html2canvas: { scale: 1.5, useCORS: true, logging: false },
+            jsPDF: { unit: "mm", format: "a4", orientation: "portrait" }
+          })
+          .from(element);
+        return await worker.outputPdf("blob");
+      } catch (_err) {
+        return null;
+      }
+    }
+
+    function updateDashboardMetrics(rows) {
+      const list = Array.isArray(rows) ? rows : [];
+      kpiTotalProgramsEl.textContent = String(list.length);
+
+      let receivedCount = 0;
+      let speakerCount = 0;
+      let groundFlexCount = 0;
+      const monthMap = new Map();
+
+      list.forEach((r) => {
+        const recMeta = getReceivedPermissionMeta(r);
+        if (recMeta.url) receivedCount += 1;
+
+        const lType = (r.letter_type || "speaker").toLowerCase();
+        if (lType === "speaker") speakerCount += 1;
+        else groundFlexCount += 1;
+
+        const m = normalizeDigits(r.event_month || r.form_data?.fields?.eventMonth || r.form_data?.letterDate?.letterMonth || "");
+        const y = normalizeDigits(r.event_year || r.form_data?.fields?.eventYear || r.form_data?.letterDate?.letterYear || "");
+        const key = (m || y) ? `${m || "??"}/${y || "????"}` : "Unspecified Month";
+        monthMap.set(key, (monthMap.get(key) || 0) + 1);
+      });
+
+      kpiReceivedCountEl.textContent = String(receivedCount);
+      kpiSpeakerCountEl.textContent = String(speakerCount);
+      kpiGroundFlexCountEl.textContent = String(groundFlexCount);
+
+      if (monthMap.size === 0) {
+        monthlyBreakdownListEl.innerHTML = `<span class="month-chip">No monthly data yet</span>`;
+        return;
+      }
+
+      monthlyBreakdownListEl.innerHTML = Array.from(monthMap.entries())
+        .map(([label, cnt]) => `<span class="month-chip">${escapeHtml(label)}: ${cnt} programs</span>`)
+        .join("");
+    }
+
+    function appendRowDirectlyToUiTable(recordObj) {
+      if (!recordObj) return;
+      const recId = String(recordObj.id ?? `row-${Date.now()}`);
+      const normalized = { ...recordObj, id: recId };
+      const existingIdx = loadedRecords.findIndex((r) => String(r.id) === recId);
+      if (existingIdx >= 0) {
+        loadedRecords[existingIdx] = normalized;
+      } else {
+        loadedRecords.unshift(normalized);
+      }
+
+      updateDashboardMetrics(loadedRecords);
+      const filtered = filterRecordsLocally(loadedRecords, getCurrentSearchFilters());
+      renderRecordsTable(filtered.length > 0 ? filtered : loadedRecords);
+      showTableStatus(`एकूण नोंदी: ${filtered.length > 0 ? filtered.length : loadedRecords.length}`);
     }
 
     async function saveLetterAndPdfToSupabase() {
-      if (!sbClient || !currentSession?.user) {
-        showStatus("कृपया आधी Supabase मध्ये लॉगिन करा.");
-        return;
-      }
-      if (isUserAccessExpired) {
-        showStatus("Your account access has expired.");
-        return;
-      }
-
       const enteredPassword = window.prompt("Enter Save PDF password:");
       if (enteredPassword === null) {
         showStatus("Save PDF cancelled.");
@@ -2279,131 +2698,466 @@
 
       saveSupabaseTopBtn.disabled = true;
       saveSupabaseBottomBtn.disabled = true;
-      showStatus("PDF तयार करून Supabase मध्ये सेव्ह होत आहे...");
+      showStatus("Row टेबलमध्ये जोडली जात आहे आणि PDF सेव्ह होत आहे...");
+
+      const snapshot = collectCurrentFormSnapshot();
+      const uid = currentSession?.user?.id || "guest";
+      const volunteerEmail = currentSession?.user?.email || "";
+      const localRow = {
+        id: `row-${Date.now()}`,
+        user_id: uid,
+        volunteer_email: volunteerEmail,
+        lang: snapshot.lang,
+        letter_type: snapshot.letter_type,
+        letter_date_text: snapshot.letter_date_text,
+        event_day: snapshot.event_day,
+        event_month: snapshot.event_month,
+        event_year: snapshot.event_year,
+        police_station: snapshot.police_station,
+        place_name: snapshot.place_name,
+        pdf_path: "",
+        pdf_url: "",
+        form_data: snapshot.form_data,
+        created_at: new Date().toISOString()
+      };
+
+      appendRowDirectlyToUiTable(localRow);
 
       try {
-        const snapshot = collectCurrentFormSnapshot();
-        const pdfBlob = await generatePdfBlobFromElement(previewEl);
-        const uid = currentSession.user.id;
-        const volunteerEmail = currentSession.user.email || "";
-        const fileName = `permission-${Date.now()}.pdf`;
-        const filePath = `${uid}/${fileName}`;
-
-        const uploadRes = await sbClient.storage
-          .from(PDF_BUCKET)
-          .upload(filePath, pdfBlob, {
-            contentType: "application/pdf",
-            upsert: false
-          });
-
-        if (uploadRes.error) {
-          throw new Error(uploadRes.error.message);
+        if (!sbClient || !currentSession?.user) {
+          showStatus("Row टेबलमध्ये जोडली गेली (Supabase session active नाही).");
+          return;
+        }
+        if (isUserAccessExpired) {
+          showStatus("Row टेबलमध्ये जोडली गेली (Account access expired).");
+          return;
         }
 
-        const { data: urlData } = sbClient.storage
-          .from(PDF_BUCKET)
-          .getPublicUrl(filePath);
+        let pdfUrl = "";
+        let filePath = "";
+        const pdfBlob = await generatePdfBlobFromElement(previewEl);
+        if (pdfBlob) {
+          const fileName = `permission-${Date.now()}.pdf`;
+          filePath = `${uid}/${fileName}`;
+          const uploadRes = await sbClient.storage
+            .from(PDF_BUCKET)
+            .upload(filePath, pdfBlob, {
+              contentType: "application/pdf",
+              upsert: false
+            });
+          if (!uploadRes.error) {
+            const { data: urlData } = sbClient.storage
+              .from(PDF_BUCKET)
+              .getPublicUrl(filePath);
+            pdfUrl = urlData?.publicUrl || "";
+          }
+        }
+
+        const dbPayload = {
+          user_id: uid,
+          volunteer_email: volunteerEmail,
+          lang: snapshot.lang,
+          letter_type: snapshot.letter_type,
+          letter_date_text: snapshot.letter_date_text,
+          event_day: snapshot.event_day,
+          event_month: snapshot.event_month,
+          event_year: snapshot.event_year,
+          police_station: snapshot.police_station,
+          place_name: snapshot.place_name,
+          pdf_path: filePath,
+          pdf_url: pdfUrl,
+          form_data: snapshot.form_data
+        };
 
         const insertRes = await sbClient
           .from("permission_letters")
-          .insert({
-            user_id: uid,
-            volunteer_email: volunteerEmail,
-            lang: snapshot.lang,
-            letter_type: snapshot.letter_type,
-            letter_date_text: snapshot.letter_date_text,
-            event_day: snapshot.event_day,
-            event_month: snapshot.event_month,
-            event_year: snapshot.event_year,
-            police_station: snapshot.police_station,
-            place_name: snapshot.place_name,
-            centre_location_pin: snapshot.centre_location_pin,
-            centre_address: snapshot.centre_address,
-            centre_contact: snapshot.centre_contact,
-            pdf_path: filePath,
-            pdf_url: urlData?.publicUrl || "",
-            form_data: snapshot.form_data
-          })
+          .insert(dbPayload)
           .select()
           .single();
 
         if (insertRes.error) {
-          throw new Error(insertRes.error.message);
+          showStatus("Row टेबलमध्ये जोडली गेली; DB error: " + insertRes.error.message);
+          return;
         }
 
-        showStatus("PDF आणि माहिती Supabase मध्ये यशस्वीरित्या सेव्ह झाली.");
-        await fetchAndRenderRecords({});
+        const savedRow = insertRes.data || { ...localRow, pdf_path: filePath, pdf_url: pdfUrl };
+        loadedRecords = loadedRecords.filter((r) => String(r.id) !== String(localRow.id));
+        appendRowDirectlyToUiTable(savedRow);
+        showStatus("PDF आणि माहिती Supabase मध्ये सेव्ह झाली व नवीन row टेबलमध्ये जोडली गेली.");
       } catch (err) {
-        showStatus("सेव्ह करताना त्रुटी: " + (err?.message || "Unknown error"));
+        showStatus("Row टेबलमध्ये जोडली गेली; सूचना: " + (err?.message || "Unknown error"));
       } finally {
         saveSupabaseTopBtn.disabled = false;
         saveSupabaseBottomBtn.disabled = false;
       }
     }
 
-    async function addEstablishedCentreToSupabase() {
+    async function deleteSingleRecordRow(recordId) {
+      const idStr = String(recordId || "");
+      if (!idStr) return;
+
+      const confirmed = window.confirm("Are you sure you want to delete this row?");
+      if (!confirmed) return;
+
+      const targetRow = loadedRecords.find((r) => String(r.id) === idStr);
+      let dbErrorMsg = "";
+
+      if (sbClient && currentSession?.user && !idStr.startsWith("row-")) {
+        try {
+          const storagePaths = [];
+          if (targetRow?.pdf_path) storagePaths.push(targetRow.pdf_path);
+          const recMeta = getReceivedPermissionMeta(targetRow || {});
+          if (recMeta.path) storagePaths.push(recMeta.path);
+
+          if (storagePaths.length > 0) {
+            await sbClient.storage.from(PDF_BUCKET).remove(storagePaths);
+          }
+
+          const { error } = await sbClient
+            .from("permission_letters")
+            .delete()
+            .eq("id", idStr);
+
+          if (error) {
+            dbErrorMsg = error.message;
+          }
+        } catch (err) {
+          dbErrorMsg = err?.message || "Delete error";
+        }
+      }
+
+      loadedRecords = loadedRecords.filter((r) => String(r.id) !== idStr);
+      editingRowIds.delete(idStr);
+      hiddenRowIds.delete(idStr);
+      checkedRowIds.delete(idStr);
+
+      updateDashboardMetrics(loadedRecords);
+      const filtered = filterRecordsLocally(loadedRecords, getCurrentSearchFilters());
+      renderRecordsTable(filtered);
+
+      if (dbErrorMsg) {
+        showTableStatus("Row removed from UI; Supabase error: " + dbErrorMsg);
+      } else {
+        showTableStatus(`Row deleted. Remaining visible rows: ${filtered.length}`);
+      }
+    }
+
+    async function deleteCheckedRows() {
+      const idsToDelete = Array.from(checkedRowIds);
+      if (idsToDelete.length === 0) {
+        showTableStatus("Select at least one row checkbox to delete.");
+        return;
+      }
+
+      const confirmed = window.confirm(`Delete ${idsToDelete.length} selected row(s)?`);
+      if (!confirmed) return;
+
+      const dbIds = idsToDelete.filter((id) => !id.startsWith("row-"));
+      let dbErrorMsg = "";
+
+      if (sbClient && currentSession?.user && dbIds.length > 0) {
+        try {
+          const storagePaths = [];
+          dbIds.forEach((id) => {
+            const row = loadedRecords.find((r) => String(r.id) === id);
+            if (row?.pdf_path) storagePaths.push(row.pdf_path);
+            const recMeta = getReceivedPermissionMeta(row || {});
+            if (recMeta.path) storagePaths.push(recMeta.path);
+          });
+
+          if (storagePaths.length > 0) {
+            await sbClient.storage.from(PDF_BUCKET).remove(storagePaths);
+          }
+
+          const { error } = await sbClient
+            .from("permission_letters")
+            .delete()
+            .in("id", dbIds);
+
+          if (error) {
+            dbErrorMsg = error.message;
+          }
+        } catch (err) {
+          dbErrorMsg = err?.message || "Bulk delete error";
+        }
+      }
+
+      const deleteSet = new Set(idsToDelete);
+      loadedRecords = loadedRecords.filter((r) => !deleteSet.has(String(r.id)));
+      idsToDelete.forEach((id) => {
+        editingRowIds.delete(id);
+        hiddenRowIds.delete(id);
+        checkedRowIds.delete(id);
+      });
+      selectAllRowsChk.checked = false;
+
+      updateDashboardMetrics(loadedRecords);
+      const filtered = filterRecordsLocally(loadedRecords, getCurrentSearchFilters());
+      renderRecordsTable(filtered);
+
+      if (dbErrorMsg) {
+        showTableStatus(`Deleted ${idsToDelete.length} row(s) from UI; Supabase error: ${dbErrorMsg}`);
+      } else {
+        showTableStatus(`Deleted ${idsToDelete.length} row(s). Remaining visible rows: ${filtered.length}`);
+      }
+    }
+
+    function getRowDetailsMeta(row) {
+      const rd = row?.form_data?.rowDetails || {};
+      const sr = row?.form_data?.stayAndRealisation || {};
+      const ec = row?.form_data?.establishedCentre || {};
+
+      const programDate = rd.programDate ?? row.letter_date_text ?? "";
+      const policeStation = rd.policeStation ?? row.police_station ?? "";
+      const programPlace = rd.programPlace ?? row.place_name ?? "";
+      const volStayLocation = rd.volStayLocation ?? sr.volStayLocation ?? row.vol_stay_location ?? "";
+      const realisationLocation = rd.realisationLocation ?? sr.realisationLocation ?? row.realisation_location ?? "";
+      const volStayAddress = rd.volStayAddress ?? sr.volStayAddress ?? row.vol_stay_address ?? "";
+      const realisationAddress = rd.realisationAddress ?? sr.realisationAddress ?? row.realisation_address ?? "";
+      const followupContact = rd.followupContact ?? row.followup_contact ?? "";
+      const centreAddress = rd.centreAddress ?? ec.address ?? row.centre_address ?? "";
+      const centreLocationPin = rd.centreLocationPin ?? ec.locationPin ?? row.centre_location_pin ?? "";
+      const centreContact = rd.centreContact ?? ec.contact ?? row.centre_contact ?? "";
+
+      const reeditStatus = rd.reeditStatus ?? sr.reeditStatus ?? ec.reeditStatus ?? row.centre_reedit_status ?? "none";
+      const isUnlocked = isCurrentUserAdmin || reeditStatus === "approved";
+
+      const rawOnce = rd.editedOnce || {};
+      const editedOnce = {
+        programDate: Boolean(rawOnce.programDate) || (!isUnlocked && Boolean(programDate.trim())),
+        policeStation: Boolean(rawOnce.policeStation) || (!isUnlocked && Boolean(policeStation.trim())),
+        programPlace: Boolean(rawOnce.programPlace) || (!isUnlocked && Boolean(programPlace.trim())),
+        volStayLocation: Boolean(rawOnce.volStayLocation) || (!isUnlocked && Boolean(volStayLocation.trim())),
+        realisationLocation: Boolean(rawOnce.realisationLocation) || (!isUnlocked && Boolean(realisationLocation.trim())),
+        volStayAddress: Boolean(rawOnce.volStayAddress) || (!isUnlocked && Boolean(volStayAddress.trim())),
+        realisationAddress: Boolean(rawOnce.realisationAddress) || (!isUnlocked && Boolean(realisationAddress.trim())),
+        followupContact: Boolean(rawOnce.followupContact) || (!isUnlocked && Boolean(followupContact.trim())),
+        centreAddress: Boolean(rawOnce.centreAddress) || (!isUnlocked && Boolean(centreAddress.trim())),
+        centreLocationPin: Boolean(rawOnce.centreLocationPin) || (!isUnlocked && Boolean(centreLocationPin.trim())),
+        centreContact: Boolean(rawOnce.centreContact) || (!isUnlocked && Boolean(centreContact.trim()))
+      };
+
+      return {
+        programDate,
+        policeStation,
+        programPlace,
+        volStayLocation,
+        realisationLocation,
+        volStayAddress,
+        realisationAddress,
+        followupContact,
+        centreAddress,
+        centreLocationPin,
+        centreContact,
+        editedOnce,
+        reeditStatus
+      };
+    }
+
+    function canEditRowField(row, fieldKey) {
+      if (isCurrentUserAdmin) return true;
+      const meta = getRowDetailsMeta(row);
+      if (meta.reeditStatus === "approved") return true;
+      return !meta.editedOnce[fieldKey];
+    }
+
+    function hasAnyEditableFieldForUser(row) {
+      if (isCurrentUserAdmin) return true;
+      const keys = [
+        "programDate",
+        "policeStation",
+        "programPlace",
+        "volStayLocation",
+        "realisationLocation",
+        "volStayAddress",
+        "realisationAddress",
+        "followupContact",
+        "centreAddress",
+        "centreLocationPin",
+        "centreContact"
+      ];
+      return keys.some((k) => canEditRowField(row, k));
+    }
+
+    function buildGoogleMapsNavUrl(pinOrLocation, fallbackAddress = "", fallbackPlace = "") {
+      const raw = (pinOrLocation || "").trim();
+      if (/^https?:\/\//i.test(raw)) {
+        return raw;
+      }
+      const query = raw || [fallbackAddress, fallbackPlace].filter(Boolean).join(", ");
+      if (!query) return "";
+      return `https://www.google.com/maps/search/?api=1&query=${encodeURIComponent(query)}`;
+    }
+
+    async function saveRowDetails(recordId) {
       if (!sbClient || !currentSession?.user) {
         showTableStatus("कृपया Supabase मध्ये लॉगिन करा.");
         return;
       }
-      if (isUserAccessExpired) {
-        showTableStatus("Your account access has expired.");
-        return;
-      }
+      const targetRow = loadedRecords.find((r) => String(r.id) === String(recordId));
+      if (!targetRow) return;
 
-      const pin = centreLocationPinEl.value.trim();
-      const addr = centreAddressEl.value.trim();
-      const contact = centreContactEl.value.trim();
+      const meta = getRowDetailsMeta(targetRow);
 
-      if (!pin && !addr && !contact) {
-        showTableStatus("कृपया Location Pin, Centre Address किंवा Centre Contact भरा.");
-        return;
-      }
+      const readField = (inputId, key, currentVal) => {
+        const el = document.getElementById(inputId);
+        if (el && canEditRowField(targetRow, key)) {
+          return el.value.trim();
+        }
+        return currentVal;
+      };
 
-      addCentreToSupabaseBtn.disabled = true;
-      showTableStatus("स्थापित केंद्राची माहिती Supabase मध्ये सेव्ह होत आहे...");
+      const nextProgramDate = readField(`edit-prog-date-${recordId}`, "programDate", meta.programDate);
+      const nextPoliceStation = readField(`edit-pol-stn-${recordId}`, "policeStation", meta.policeStation);
+      const nextProgramPlace = readField(`edit-prog-place-${recordId}`, "programPlace", meta.programPlace);
+      const nextVolStayLoc = readField(`edit-stay-loc-${recordId}`, "volStayLocation", meta.volStayLocation);
+      const nextRealLoc = readField(`edit-real-loc-${recordId}`, "realisationLocation", meta.realisationLocation);
+      const nextVolStayAddr = readField(`edit-stay-addr-${recordId}`, "volStayAddress", meta.volStayAddress);
+      const nextRealAddr = readField(`edit-real-addr-${recordId}`, "realisationAddress", meta.realisationAddress);
+      const nextFollowupContact = readField(`edit-followup-contact-${recordId}`, "followupContact", meta.followupContact);
+      const nextCentreAddr = readField(`edit-centre-addr-${recordId}`, "centreAddress", meta.centreAddress);
+      const nextCentrePin = readField(`edit-centre-pin-${recordId}`, "centreLocationPin", meta.centreLocationPin);
+      const nextCentreContact = readField(`edit-centre-contact-${recordId}`, "centreContact", meta.centreContact);
 
+      const markUsed = (inputId, key, prevFlag) => {
+        if (isCurrentUserAdmin) return false;
+        const el = document.getElementById(inputId);
+        if (!el || !canEditRowField(targetRow, key)) return prevFlag;
+        return prevFlag || el.value.trim() !== "" || meta.reeditStatus === "approved";
+      };
+
+      const updatedEditedOnce = {
+        programDate: markUsed(`edit-prog-date-${recordId}`, "programDate", meta.editedOnce.programDate),
+        policeStation: markUsed(`edit-pol-stn-${recordId}`, "policeStation", meta.editedOnce.policeStation),
+        programPlace: markUsed(`edit-prog-place-${recordId}`, "programPlace", meta.editedOnce.programPlace),
+        volStayLocation: markUsed(`edit-stay-loc-${recordId}`, "volStayLocation", meta.editedOnce.volStayLocation),
+        realisationLocation: markUsed(`edit-real-loc-${recordId}`, "realisationLocation", meta.editedOnce.realisationLocation),
+        volStayAddress: markUsed(`edit-stay-addr-${recordId}`, "volStayAddress", meta.editedOnce.volStayAddress),
+        realisationAddress: markUsed(`edit-real-addr-${recordId}`, "realisationAddress", meta.editedOnce.realisationAddress),
+        followupContact: markUsed(`edit-followup-contact-${recordId}`, "followupContact", meta.editedOnce.followupContact),
+        centreAddress: markUsed(`edit-centre-addr-${recordId}`, "centreAddress", meta.editedOnce.centreAddress),
+        centreLocationPin: markUsed(`edit-centre-pin-${recordId}`, "centreLocationPin", meta.editedOnce.centreLocationPin),
+        centreContact: markUsed(`edit-centre-contact-${recordId}`, "centreContact", meta.editedOnce.centreContact)
+      };
+
+      showTableStatus("Row details सेव्ह होत आहेत...");
       try {
-        const snapshot = collectCurrentFormSnapshot();
-        const uid = currentSession.user.id;
-        const volunteerEmail = currentSession.user.email || "";
+        const updatedFormData = {
+          ...(targetRow.form_data || {}),
+          rowDetails: {
+            programDate: nextProgramDate,
+            policeStation: nextPoliceStation,
+            programPlace: nextProgramPlace,
+            volStayLocation: nextVolStayLoc,
+            realisationLocation: nextRealLoc,
+            volStayAddress: nextVolStayAddr,
+            realisationAddress: nextRealAddr,
+            followupContact: nextFollowupContact,
+            centreAddress: nextCentreAddr,
+            centreLocationPin: nextCentrePin,
+            centreContact: nextCentreContact,
+            editedOnce: updatedEditedOnce,
+            reeditStatus: "none",
+            updatedBy: currentSession.user.email || "",
+            updatedAt: new Date().toISOString()
+          }
+        };
 
         const { error } = await sbClient
           .from("permission_letters")
-          .insert({
-            user_id: uid,
-            volunteer_email: volunteerEmail,
-            lang: snapshot.lang,
-            letter_type: snapshot.letter_type,
-            letter_date_text: snapshot.letter_date_text,
-            event_day: snapshot.event_day,
-            event_month: snapshot.event_month,
-            event_year: snapshot.event_year,
-            police_station: snapshot.police_station,
-            place_name: snapshot.place_name,
-            centre_location_pin: pin,
-            centre_address: addr,
-            centre_contact: contact,
-            form_data: {
-              ...snapshot.form_data,
-              establishedCentre: {
-                locationPin: pin,
-                address: addr,
-                contact: contact
-              }
-            }
-          });
+          .update({
+            letter_date_text: nextProgramDate,
+            police_station: nextPoliceStation,
+            place_name: nextProgramPlace,
+            form_data: updatedFormData,
+            updated_at: new Date().toISOString()
+          })
+          .eq("id", recordId);
 
-        if (error) {
-          throw new Error(error.message);
-        }
+        if (error) throw new Error(error.message);
 
-        showTableStatus("स्थापित केंद्राची माहिती Supabase मध्ये सेव्ह झाली.");
-        await fetchAndRenderRecords({});
+        editingRowIds.delete(String(recordId));
+        showTableStatus("Row details यशस्वीरित्या सेव्ह झाली.");
+        await fetchAndRenderRecords(getCurrentSearchFilters());
       } catch (err) {
         showTableStatus("सेव्ह करताना त्रुटी: " + (err?.message || "Unknown error"));
-      } finally {
-        addCentreToSupabaseBtn.disabled = false;
+      }
+    }
+
+    async function requestRowReedit(recordId) {
+      if (!sbClient || !currentSession?.user) {
+        showTableStatus("कृपया Supabase मध्ये लॉगिन करा.");
+        return;
+      }
+      const targetRow = loadedRecords.find((r) => String(r.id) === String(recordId));
+      if (!targetRow) return;
+
+      showTableStatus("Re-edit request पाठवली जात आहे...");
+      try {
+        const currentRd = targetRow.form_data?.rowDetails || {};
+        const updatedFormData = {
+          ...(targetRow.form_data || {}),
+          rowDetails: {
+            ...currentRd,
+            reeditStatus: "requested",
+            requestedBy: currentSession.user.email || "",
+            requestedAt: new Date().toISOString()
+          }
+        };
+
+        const { error } = await sbClient
+          .from("permission_letters")
+          .update({
+            form_data: updatedFormData,
+            updated_at: new Date().toISOString()
+          })
+          .eq("id", recordId);
+
+        if (error) throw new Error(error.message);
+
+        showTableStatus("Re-edit request Admin कडे पाठवली आहे.");
+        await fetchAndRenderRecords(getCurrentSearchFilters());
+      } catch (err) {
+        showTableStatus("Re-edit request करताना त्रुटी: " + (err?.message || "Unknown error"));
+      }
+    }
+
+    async function adminAllowRowReedit(recordId) {
+      if (!sbClient || !currentSession?.user || !isCurrentUserAdmin) {
+        showTableStatus("Only admin can allow re-editing.");
+        return;
+      }
+      const targetRow = loadedRecords.find((r) => String(r.id) === String(recordId));
+      if (!targetRow) return;
+
+      showTableStatus("Admin re-edit परवानगी देत आहे...");
+      try {
+        const currentRd = targetRow.form_data?.rowDetails || {};
+        const updatedFormData = {
+          ...(targetRow.form_data || {}),
+          rowDetails: {
+            ...currentRd,
+            reeditStatus: "approved",
+            approvedBy: currentSession.user.email || "",
+            approvedAt: new Date().toISOString()
+          }
+        };
+
+        const { error } = await sbClient
+          .from("permission_letters")
+          .update({
+            form_data: updatedFormData,
+            updated_at: new Date().toISOString()
+          })
+          .eq("id", recordId);
+
+        if (error) throw new Error(error.message);
+
+        editingRowIds.add(String(recordId));
+        showTableStatus("Row re-edit परवानगी मंजूर झाली.");
+        await fetchAndRenderRecords(getCurrentSearchFilters());
+      } catch (err) {
+        showTableStatus("परवानगी देताना त्रुटी: " + (err?.message || "Unknown error"));
       }
     }
 
@@ -2498,67 +3252,364 @@
       const yFilter = normalizeDigits(filters.year);
       const psFilter = (filters.policeStation || "").trim().toLowerCase();
       const plFilter = (filters.place || "").trim().toLowerCase();
+      const stayLocFilter = (filters.stayLoc || "").trim().toLowerCase();
+      const realLocFilter = (filters.realLoc || "").trim().toLowerCase();
+      const stayAddrFilter = (filters.stayAddr || "").trim().toLowerCase();
+      const realAddrFilter = (filters.realAddr || "").trim().toLowerCase();
+      const centreFilter = (filters.centre || "").trim().toLowerCase();
 
       return rows.filter((r) => {
+        if (hiddenRowIds.has(String(r.id))) return false;
+
+        const meta = getRowDetailsMeta(r);
         const rMonth = normalizeDigits(r.event_month || r.form_data?.fields?.eventMonth || r.form_data?.letterDate?.letterMonth || "");
         const rYear = normalizeDigits(r.event_year || r.form_data?.fields?.eventYear || r.form_data?.letterDate?.letterYear || "");
-        const rPs = (r.police_station || r.form_data?.fields?.policeStation || "").toLowerCase();
-        const rPlace = (r.place_name || r.form_data?.fields?.venue || "").toLowerCase();
+        const rPs = (meta.policeStation || r.form_data?.fields?.policeStation || "").toLowerCase();
+        const rPlace = (meta.programPlace || r.form_data?.fields?.venue || "").toLowerCase();
 
         if (mFilter && !rMonth.includes(mFilter)) return false;
         if (yFilter && !rYear.includes(yFilter)) return false;
         if (psFilter && !rPs.includes(psFilter)) return false;
         if (plFilter && !rPlace.includes(plFilter)) return false;
+        if (stayLocFilter && !meta.volStayLocation.toLowerCase().includes(stayLocFilter)) return false;
+        if (realLocFilter && !meta.realisationLocation.toLowerCase().includes(realLocFilter)) return false;
+        if (stayAddrFilter && !meta.volStayAddress.toLowerCase().includes(stayAddrFilter)) return false;
+        if (realAddrFilter && !meta.realisationAddress.toLowerCase().includes(realAddrFilter)) return false;
+
+        if (centreFilter) {
+          const combinedCentre = [
+            meta.followupContact,
+            meta.centreAddress,
+            meta.centreLocationPin,
+            meta.centreContact
+          ].join(" ").toLowerCase();
+          if (!combinedCentre.includes(centreFilter)) return false;
+        }
+
         return true;
       });
     }
 
+    function buildTextOrPinCell(row, fieldKey, valueText, inputId, placeholderText, fallbackAddr, fallbackPlace, isEditing, isPinOnly = false) {
+      const editable = canEditRowField(row, fieldKey);
+
+      if (isEditing && editable) {
+        return `
+          <div class="centre-col-cell">
+            <input type="text" class="row-edit-input" id="${escapeHtml(inputId)}" value="${escapeHtml(valueText)}" placeholder="${escapeHtml(placeholderText)}" />
+          </div>
+        `;
+      }
+
+      if (isPinOnly) {
+        const mapUrl = buildGoogleMapsNavUrl(valueText, fallbackAddr, fallbackPlace);
+        if (mapUrl) {
+          return `
+            <div class="pin-only-cell">
+              <a class="map-pin-btn" href="${escapeHtml(mapUrl)}" target="_blank" rel="noopener noreferrer" title="${escapeHtml(valueText || "Open in Google Maps")}" aria-label="Open in Google Maps">📍</a>
+            </div>
+          `;
+        }
+        return `
+          <div class="pin-only-cell">
+            <span style="color: #9ca3af;">-</span>
+          </div>
+        `;
+      }
+
+      return `
+        <div class="centre-col-cell">
+          <div>${escapeHtml(valueText || "-")}</div>
+        </div>
+      `;
+    }
+
+    function buildCombinedFollowupCentreCell(row, meta, isEditing) {
+      const rowIdStr = String(row.id);
+
+      const renderFieldRow = (label, key, valStr, inputId, placeholder, isPin = false) => {
+        const editable = canEditRowField(row, key);
+        if (isEditing && editable) {
+          return `
+            <div class="detail-line">
+              <span style="white-space: nowrap;"><strong>${label}:</strong></span>
+              <input type="text" class="row-edit-input" style="margin-bottom: 0; min-width: 120px;" id="${escapeHtml(inputId)}" value="${escapeHtml(valStr)}" placeholder="${escapeHtml(placeholder)}" />
+            </div>
+          `;
+        }
+
+        if (isPin) {
+          const mapUrl = buildGoogleMapsNavUrl(valStr, meta.centreAddress, meta.programPlace);
+          const pinHtml = mapUrl
+            ? `<a class="map-pin-btn" href="${escapeHtml(mapUrl)}" target="_blank" rel="noopener noreferrer" title="${escapeHtml(valStr || "Open Centre Pin in Google Maps")}">📍</a>`
+            : `<span style="color: #9ca3af;">-</span>`;
+          return `
+            <div class="detail-line">
+              <span><strong>${label}:</strong></span>
+              ${pinHtml}
+            </div>
+          `;
+        }
+
+        return `
+          <div class="detail-line">
+            <span><strong>${label}:</strong> ${escapeHtml(valStr || "-")}</span>
+          </div>
+        `;
+      };
+
+      return `
+        <div class="detail-stack-cell">
+          ${renderFieldRow("Follow up contact", "followupContact", meta.followupContact, `edit-followup-contact-${rowIdStr}`, "Follow up contact")}
+          ${renderFieldRow("Centre address", "centreAddress", meta.centreAddress, `edit-centre-addr-${rowIdStr}`, "Centre address")}
+          ${renderFieldRow("Centre location pin", "centreLocationPin", meta.centreLocationPin, `edit-centre-pin-${rowIdStr}`, "Pin / Maps link", true)}
+          ${renderFieldRow("Centre contact", "centreContact", meta.centreContact, `edit-centre-contact-${rowIdStr}`, "Centre contact")}
+        </div>
+      `;
+    }
+
     function renderRecordsTable(rows) {
+      hiddenRowsCountEl.textContent = String(hiddenRowIds.size);
+      applyColumnVisibilityToTable();
+
       if (!rows || rows.length === 0) {
         recordsTableBody.innerHTML = `
           <tr>
-            <td colspan="5" style="text-align: center; color: #6b7280;">No matching records found.</td>
+            <td colspan="11" style="text-align: center; color: #6b7280;">No matching records found.</td>
           </tr>
         `;
         return;
       }
 
       recordsTableBody.innerHTML = rows.map((row) => {
-        const dateDisplay = escapeHtml(row.letter_date_text || "-");
-        const psDisplay = escapeHtml(row.police_station || "-");
-        const placeDisplay = escapeHtml(row.place_name || "-");
-        const recMeta = getReceivedPermissionMeta(row);
-        const inputId = `rec-file-${escapeHtml(row.id)}`;
+        const rowIdStr = String(row.id);
+        const meta = getRowDetailsMeta(row);
+        const isEditing = editingRowIds.has(rowIdStr);
+        const isChecked = checkedRowIds.has(rowIdStr) ? "checked" : "";
+        const hasEditableField = hasAnyEditableFieldForUser(row);
 
+        const progDateHtml = buildTextOrPinCell(
+          row,
+          "programDate",
+          meta.programDate,
+          `edit-prog-date-${rowIdStr}`,
+          "Program Date",
+          "",
+          "",
+          isEditing,
+          false
+        );
+
+        const policeStnHtml = buildTextOrPinCell(
+          row,
+          "policeStation",
+          meta.policeStation,
+          `edit-pol-stn-${rowIdStr}`,
+          "Police Station",
+          "",
+          "",
+          isEditing,
+          false
+        );
+
+        const progPlaceHtml = buildTextOrPinCell(
+          row,
+          "programPlace",
+          meta.programPlace,
+          `edit-prog-place-${rowIdStr}`,
+          "Program Place",
+          "",
+          "",
+          isEditing,
+          false
+        );
+
+        const volStayLocHtml = buildTextOrPinCell(
+          row,
+          "volStayLocation",
+          meta.volStayLocation,
+          `edit-stay-loc-${rowIdStr}`,
+          "Vol Stay Pin / Location",
+          meta.volStayAddress,
+          meta.programPlace,
+          isEditing,
+          true
+        );
+
+        const realLocHtml = buildTextOrPinCell(
+          row,
+          "realisationLocation",
+          meta.realisationLocation,
+          `edit-real-loc-${rowIdStr}`,
+          "Realisation Pin / Location",
+          meta.realisationAddress,
+          meta.programPlace,
+          isEditing,
+          true
+        );
+
+        const volStayAddrHtml = buildTextOrPinCell(
+          row,
+          "volStayAddress",
+          meta.volStayAddress,
+          `edit-stay-addr-${rowIdStr}`,
+          "Vol Stay Address",
+          "",
+          "",
+          isEditing,
+          false
+        );
+
+        const realAddrHtml = buildTextOrPinCell(
+          row,
+          "realisationAddress",
+          meta.realisationAddress,
+          `edit-real-addr-${rowIdStr}`,
+          "Realisation Address",
+          "",
+          "",
+          isEditing,
+          false
+        );
+
+        const combinedDetailHtml = buildCombinedFollowupCentreCell(row, meta, isEditing);
+
+        let actionButtonsHtml = "";
+        if (isEditing && hasEditableField) {
+          actionButtonsHtml = `
+            <button type="button" class="btn-success btn-sm row-save-details-btn" data-id="${escapeHtml(rowIdStr)}">Save Details</button>
+            <button type="button" class="btn-secondary btn-sm row-cancel-details-btn" data-id="${escapeHtml(rowIdStr)}">Cancel</button>
+          `;
+        } else if (hasEditableField) {
+          actionButtonsHtml = `
+            <button type="button" class="btn-db btn-sm row-edit-details-btn" data-id="${escapeHtml(rowIdStr)}">Edit Details</button>
+          `;
+        }
+
+        if (!isCurrentUserAdmin && !hasEditableField) {
+          if (meta.reeditStatus === "requested") {
+            actionButtonsHtml += `<span style="font-size: 0.72rem; color: #92400e;">Waiting for Admin approval</span>`;
+          } else {
+            actionButtonsHtml += `<button type="button" class="btn-warn btn-sm row-req-reedit-btn" data-id="${escapeHtml(rowIdStr)}">Request Edit</button>`;
+          }
+        }
+
+        if (isCurrentUserAdmin && meta.reeditStatus !== "approved" && !isEditing) {
+          actionButtonsHtml += `
+            <button type="button" class="btn-success btn-sm row-admin-allow-btn" data-id="${escapeHtml(rowIdStr)}">Admin Allow Re-edit</button>
+          `;
+        }
+
+        actionButtonsHtml += `
+          <button type="button" class="btn-danger btn-sm row-delete-btn" data-id="${escapeHtml(rowIdStr)}">Delete</button>
+        `;
+
+        const pdfStackHtml = `
+          <div class="pdf-stack-col">
+            <button type="button" class="btn-primary pdf-stack-btn row-edit-pdf-btn" data-id="${escapeHtml(rowIdStr)}" data-type="speaker" title="Load & edit Speaker permission in main page">sp pdf</button>
+            <button type="button" class="btn-db pdf-stack-btn row-edit-pdf-btn" data-id="${escapeHtml(rowIdStr)}" data-type="ground" title="Load & edit Ground permission in main page">gnd pdf</button>
+            <button type="button" class="btn-secondary pdf-stack-btn row-edit-pdf-btn" data-id="${escapeHtml(rowIdStr)}" data-type="flex" title="Load & edit Flex permission in main page">flx pdf</button>
+          </div>
+        `;
+
+        const recMeta = getReceivedPermissionMeta(row);
+        const inputId = `rec-file-${escapeHtml(rowIdStr)}`;
         const viewHtml = recMeta.url
           ? `<a class="received-link" href="${escapeHtml(recMeta.url)}" target="_blank" rel="noopener noreferrer">View Received (${escapeHtml(recMeta.name)})</a>`
-          : `<span style="font-size: 0.75rem; color: #6b7280;">Not uploaded yet</span>`;
+          : `<span style="font-size: 0.74rem; color: #6b7280;">Not uploaded yet</span>`;
 
         return `
           <tr>
-            <td>${dateDisplay}</td>
-            <td>${psDisplay}</td>
-            <td>${placeDisplay}</td>
-            <td>
-              <button type="button" class="btn-primary btn-sm row-pdf-btn" data-id="${escapeHtml(row.id)}">PDF</button>
+            <td data-col="select"><input type="checkbox" class="row-select-chk" data-id="${escapeHtml(rowIdStr)}" ${isChecked} /></td>
+            <td data-col="prog_date" class="${hiddenColumnKeys.has("prog_date") ? "hidden" : ""}">${progDateHtml}</td>
+            <td data-col="police_station" class="${hiddenColumnKeys.has("police_station") ? "hidden" : ""}">${policeStnHtml}</td>
+            <td data-col="prog_place" class="${hiddenColumnKeys.has("prog_place") ? "hidden" : ""}">${progPlaceHtml}</td>
+            <td data-col="stay_loc" class="${hiddenColumnKeys.has("stay_loc") ? "hidden" : ""}">${volStayLocHtml}</td>
+            <td data-col="real_loc" class="${hiddenColumnKeys.has("real_loc") ? "hidden" : ""}">${realLocHtml}</td>
+            <td data-col="stay_addr" class="${hiddenColumnKeys.has("stay_addr") ? "hidden" : ""}">${volStayAddrHtml}</td>
+            <td data-col="real_addr" class="${hiddenColumnKeys.has("real_addr") ? "hidden" : ""}">${realAddrHtml}</td>
+            <td data-col="centre_info" class="${hiddenColumnKeys.has("centre_info") ? "hidden" : ""}">
+              ${combinedDetailHtml}
+              <div class="row-actions-stack" style="margin-top: 6px;">
+                ${actionButtonsHtml}
+              </div>
             </td>
-            <td>
+            <td data-col="pdf" class="${hiddenColumnKeys.has("pdf") ? "hidden" : ""}">${pdfStackHtml}</td>
+            <td data-col="received" class="${hiddenColumnKeys.has("received") ? "hidden" : ""}">
               <div class="received-cell">
                 ${viewHtml}
                 <label class="received-upload-label" for="${inputId}">Upload PDF / Image (≤1MB)</label>
-                <input type="file" id="${inputId}" class="received-file-input row-received-input" data-id="${escapeHtml(row.id)}" accept="application/pdf,image/*" />
+                <input type="file" id="${inputId}" class="received-file-input row-received-input" data-id="${escapeHtml(rowIdStr)}" accept="application/pdf,image/*" />
               </div>
             </td>
           </tr>
         `;
       }).join("");
 
-      recordsTableBody.querySelectorAll(".row-pdf-btn").forEach((btn) => {
+      recordsTableBody.querySelectorAll(".row-select-chk").forEach((chk) => {
+        chk.addEventListener("change", () => {
+          const id = chk.getAttribute("data-id");
+          if (!id) return;
+          if (chk.checked) checkedRowIds.add(id);
+          else checkedRowIds.delete(id);
+        });
+      });
+
+      recordsTableBody.querySelectorAll(".row-delete-btn").forEach((btn) => {
         btn.addEventListener("click", () => {
           const id = btn.getAttribute("data-id");
+          if (id) deleteSingleRecordRow(id);
+        });
+      });
+
+      recordsTableBody.querySelectorAll(".row-edit-details-btn").forEach((btn) => {
+        btn.addEventListener("click", () => {
+          const id = btn.getAttribute("data-id");
+          if (id) {
+            editingRowIds.add(id);
+            renderRecordsTable(filterRecordsLocally(loadedRecords, getCurrentSearchFilters()));
+          }
+        });
+      });
+
+      recordsTableBody.querySelectorAll(".row-cancel-details-btn").forEach((btn) => {
+        btn.addEventListener("click", () => {
+          const id = btn.getAttribute("data-id");
+          if (id) {
+            editingRowIds.delete(id);
+            renderRecordsTable(filterRecordsLocally(loadedRecords, getCurrentSearchFilters()));
+          }
+        });
+      });
+
+      recordsTableBody.querySelectorAll(".row-save-details-btn").forEach((btn) => {
+        btn.addEventListener("click", () => {
+          const id = btn.getAttribute("data-id");
+          if (id) saveRowDetails(id);
+        });
+      });
+
+      recordsTableBody.querySelectorAll(".row-req-reedit-btn").forEach((btn) => {
+        btn.addEventListener("click", () => {
+          const id = btn.getAttribute("data-id");
+          if (id) requestRowReedit(id);
+        });
+      });
+
+      recordsTableBody.querySelectorAll(".row-admin-allow-btn").forEach((btn) => {
+        btn.addEventListener("click", () => {
+          const id = btn.getAttribute("data-id");
+          if (id) adminAllowRowReedit(id);
+        });
+      });
+
+      recordsTableBody.querySelectorAll(".row-edit-pdf-btn").forEach((btn) => {
+        btn.addEventListener("click", () => {
+          const id = btn.getAttribute("data-id");
+          const pType = btn.getAttribute("data-type") || "speaker";
           const rec = loadedRecords.find((item) => String(item.id) === String(id));
           if (rec) {
-            generatePdfForSavedRecord(rec, btn);
+            loadRecordIntoMainEditor(rec, pType);
           }
         });
       });
@@ -2575,55 +3626,69 @@
       });
     }
 
-    async function generatePdfForSavedRecord(rec, btnEl) {
-      if (btnEl) btnEl.disabled = true;
-      showTableStatus("PDF तयार होत आहे...");
+    function exportVisibleTableToExcel() {
+      const visibleRows = filterRecordsLocally(loadedRecords, getCurrentSearchFilters());
+      const activeCols = COLUMN_DEFS.filter((c) => !hiddenColumnKeys.has(c.key));
 
-      try {
-        const tempContainer = document.createElement("div");
-        tempContainer.style.position = "fixed";
-        tempContainer.style.left = "-9999px";
-        tempContainer.style.top = "0";
-        tempContainer.style.width = "210mm";
-        tempContainer.style.background = "#ffffff";
-        tempContainer.style.padding = "14mm 16mm";
-        tempContainer.style.fontFamily = '"Noto Sans Devanagari", system-ui, sans-serif';
-        tempContainer.innerHTML = renderLetterHtmlForData(
-          rec.lang,
-          rec.letter_type,
-          rec.form_data,
-          customLogoDataUrl
-        );
-        document.body.appendChild(tempContainer);
+      const headers = activeCols.map((c) => c.label);
+      const bodyRows = visibleRows.map((row) => {
+        const meta = getRowDetailsMeta(row);
+        const recMeta = getReceivedPermissionMeta(row);
+        return activeCols.map((c) => {
+          switch (c.key) {
+            case "prog_date": return meta.programDate || "";
+            case "police_station": return meta.policeStation || "";
+            case "prog_place": return meta.programPlace || "";
+            case "stay_loc": return meta.volStayLocation || "";
+            case "real_loc": return meta.realisationLocation || "";
+            case "stay_addr": return meta.volStayAddress || "";
+            case "real_addr": return meta.realisationAddress || "";
+            case "centre_info":
+              return [
+                `Follow-up: ${meta.followupContact || "-"}`,
+                `Centre Addr: ${meta.centreAddress || "-"}`,
+                `Centre Pin: ${meta.centreLocationPin || "-"}`,
+                `Centre Contact: ${meta.centreContact || "-"}`
+              ].join(" | ");
+            case "pdf": return row.pdf_url || row.letter_type || "";
+            case "received": return recMeta.url || "Not uploaded";
+            default: return "";
+          }
+        });
+      });
 
-        const safePlace = (rec.place_name || rec.letter_type || "letter")
-          .replace(/[^\w\u0900-\u097F-]+/g, "_")
-          .slice(0, 40);
-        const fileName = `${safePlace || "permission-letter"}.pdf`;
+      const tableHtml = `
+        <html xmlns:o="urn:schemas-microsoft-com:office:office" xmlns:x="urn:schemas-microsoft-com:office:excel">
+        <head><meta charset="UTF-8"></head>
+        <body>
+          <table border="1">
+            <thead>
+              <tr>${headers.map((h) => `<th>${escapeHtml(h)}</th>`).join("")}</tr>
+            </thead>
+            <tbody>
+              ${bodyRows.map((r) => `<tr>${r.map((cell) => `<td>${escapeHtml(cell)}</td>`).join("")}</tr>`).join("")}
+            </tbody>
+          </table>
+        </body>
+        </html>
+      `;
 
-        await window.html2pdf()
-          .set({
-            margin: [8, 8, 8, 8],
-            filename: fileName,
-            image: { type: "jpeg", quality: 0.96 },
-            html2canvas: { scale: 2, useCORS: true },
-            jsPDF: { unit: "mm", format: "a4", orientation: "portrait" }
-          })
-          .from(tempContainer)
-          .save();
-
-        document.body.removeChild(tempContainer);
-        showTableStatus(`PDF तयार झाले: ${fileName}`);
-      } catch (err) {
-        showTableStatus("PDF तयार करताना त्रुटी: " + (err?.message || "Unknown error"));
-      } finally {
-        if (btnEl) btnEl.disabled = false;
-      }
+      const blob = new Blob([tableHtml], { type: "application/vnd.ms-excel;charset=utf-8;" });
+      const url = URL.createObjectURL(blob);
+      const link = document.createElement("a");
+      link.href = url;
+      link.download = `permission-records-${new Date().toISOString().slice(0, 10)}.xls`;
+      document.body.appendChild(link);
+      link.click();
+      document.body.removeChild(link);
+      URL.revokeObjectURL(url);
+      showTableStatus(`Exported ${visibleRows.length} rows to Excel (.xls).`);
     }
 
     async function fetchAndRenderRecords(filters) {
+      updateDashboardMetrics(loadedRecords);
       if (!sbClient || !currentSession?.user) {
-        showTableStatus("कृपया Supabase मध्ये लॉगिन करा.");
+        renderRecordsTable(filterRecordsLocally(loadedRecords, filters || {}));
         return;
       }
 
@@ -2639,11 +3704,16 @@
           throw new Error(error.message);
         }
 
-        loadedRecords = data || [];
-        const filtered = filterRecordsLocally(loadedRecords, filters);
+        const localOnlyRows = loadedRecords.filter((r) => String(r.id).startsWith("row-"));
+        const fetched = Array.isArray(data) ? data : [];
+        loadedRecords = [...localOnlyRows, ...fetched];
+
+        updateDashboardMetrics(loadedRecords);
+        const filtered = filterRecordsLocally(loadedRecords, filters || {});
         renderRecordsTable(filtered);
         showTableStatus(`एकूण नोंदी: ${filtered.length}`);
       } catch (err) {
+        renderRecordsTable(filterRecordsLocally(loadedRecords, filters || {}));
         showTableStatus("डेटा लोड करताना त्रुटी: " + (err?.message || "Unknown error"));
       } finally {
         displayTableBtn.disabled = false;
@@ -2656,11 +3726,64 @@
         month: searchMonthEl.value,
         year: searchYearEl.value,
         policeStation: searchPoliceStationEl.value,
-        place: searchPlaceEl.value
+        place: searchPlaceEl.value,
+        stayLoc: colFilterStayLocEl.value,
+        realLoc: colFilterRealLocEl.value,
+        stayAddr: colFilterStayAddrEl.value,
+        realAddr: colFilterRealAddrEl.value,
+        centre: colFilterCentreEl.value
       };
     }
 
-    addCentreToSupabaseBtn.addEventListener("click", addEstablishedCentreToSupabase);
+    [
+      searchMonthEl,
+      searchYearEl,
+      searchPoliceStationEl,
+      searchPlaceEl,
+      colFilterStayLocEl,
+      colFilterRealLocEl,
+      colFilterStayAddrEl,
+      colFilterRealAddrEl,
+      colFilterCentreEl
+    ].forEach((inputEl) => {
+      inputEl.addEventListener("input", () => {
+        renderRecordsTable(filterRecordsLocally(loadedRecords, getCurrentSearchFilters()));
+      });
+    });
+
+    selectAllRowsChk.addEventListener("change", () => {
+      const visible = filterRecordsLocally(loadedRecords, getCurrentSearchFilters());
+      if (selectAllRowsChk.checked) {
+        visible.forEach((r) => checkedRowIds.add(String(r.id)));
+      } else {
+        visible.forEach((r) => checkedRowIds.delete(String(r.id)));
+      }
+      renderRecordsTable(visible);
+    });
+
+    hideCheckedRowsBtn.addEventListener("click", () => {
+      if (checkedRowIds.size === 0) {
+        showTableStatus("Select at least one row checkbox to hide rows.");
+        return;
+      }
+      checkedRowIds.forEach((id) => hiddenRowIds.add(id));
+      checkedRowIds.clear();
+      selectAllRowsChk.checked = false;
+      const filtered = filterRecordsLocally(loadedRecords, getCurrentSearchFilters());
+      renderRecordsTable(filtered);
+      showTableStatus(`Hidden rows total: ${hiddenRowIds.size}`);
+    });
+
+    showAllRowsBtn.addEventListener("click", () => {
+      hiddenRowIds.clear();
+      const filtered = filterRecordsLocally(loadedRecords, getCurrentSearchFilters());
+      renderRecordsTable(filtered);
+      showTableStatus("All hidden rows restored.");
+    });
+
+    deleteCheckedRowsBtn.addEventListener("click", deleteCheckedRows);
+
+    exportExcelBtn.addEventListener("click", exportVisibleTableToExcel);
 
     displayTableBtn.addEventListener("click", () => {
       fetchAndRenderRecords({});
@@ -2675,6 +3798,11 @@
       searchYearEl.value = "";
       searchPoliceStationEl.value = "";
       searchPlaceEl.value = "";
+      colFilterStayLocEl.value = "";
+      colFilterRealLocEl.value = "";
+      colFilterStayAddrEl.value = "";
+      colFilterRealAddrEl.value = "";
+      colFilterCentreEl.value = "";
       fetchAndRenderRecords({});
     });
 
@@ -2706,9 +3834,6 @@
       if (sigEl) {
         sigEl.value = DEFAULT_SIGNATORY_BY_LANG[getLang()];
       }
-      centreLocationPinEl.value = "";
-      centreAddressEl.value = "";
-      centreContactEl.value = "";
       shareStatusNote.classList.remove("visible");
       render();
     });
@@ -2720,9 +3845,11 @@
     saveSupabaseTopBtn.addEventListener("click", saveLetterAndPdfToSupabase);
     saveSupabaseBottomBtn.addEventListener("click", saveLetterAndPdfToSupabase);
 
+    buildColumnToggleControls();
     syncStaticUiLabels();
     buildFormInputs();
     render();
+    updateDashboardMetrics([]);
   </script>
 </body>
 </html>
