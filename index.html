@@ -1,0 +1,2728 @@
+<!DOCTYPE html>
+<html lang="mr">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>सहजयोग परवानगी पत्र जनरेटर (Permission Letter Generator)</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+Devanagari:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+  <script src="https://cdn.jsdelivr.net/npm/html2pdf.js@0.10.1/dist/html2pdf.bundle.min.js"></script>
+  <style>
+    :root {
+      --bg: #f4f5f7;
+      --card: #ffffff;
+      --text: #111827;
+      --muted: #4b5563;
+      --border: #d1d5db;
+      --accent: #7c2d12;
+      --accent-hover: #9a3412;
+      --db: #4338ca;
+      --db-hover: #3730a3;
+    }
+
+    * {
+      box-sizing: border-box;
+    }
+
+    body {
+      margin: 0;
+      font-family: "Noto Sans Devanagari", system-ui, -apple-system, sans-serif;
+      background: var(--bg);
+      color: var(--text);
+      line-height: 1.55;
+    }
+
+    /* Top UI Query Support Banner (Not part of printable letter) */
+    .top-query-banner {
+      background: #1f2937;
+      color: #ffffff;
+      padding: 8px 20px;
+      font-size: 0.86rem;
+      font-weight: 600;
+      text-align: center;
+      border-bottom: 2px solid var(--accent);
+    }
+
+    /* Login Gate */
+    .auth-screen {
+      min-height: calc(100vh - 42px);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      padding: 20px;
+    }
+
+    .auth-card {
+      width: 100%;
+      max-width: 440px;
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 24px;
+      box-shadow: 0 8px 24px rgba(0, 0, 0, 0.06);
+    }
+
+    .auth-card h1 {
+      font-size: 1.2rem;
+      margin: 0 0 4px;
+      color: var(--accent);
+    }
+
+    .auth-card p.sub {
+      font-size: 0.84rem;
+      color: var(--muted);
+      margin: 0 0 16px;
+    }
+
+    .hidden {
+      display: none !important;
+    }
+
+    .app-container {
+      max-width: 1360px;
+      margin: 0 auto;
+      padding: 20px;
+      display: grid;
+      grid-template-columns: 440px 1fr;
+      gap: 24px;
+      align-items: start;
+    }
+
+    .right-column {
+      display: flex;
+      flex-direction: column;
+      gap: 20px;
+    }
+
+    /* Control Panel */
+    .panel {
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 20px;
+      box-shadow: 0 2px 8px rgba(0, 0, 0, 0.04);
+      position: sticky;
+      top: 16px;
+      max-height: calc(100vh - 32px);
+      overflow-y: auto;
+    }
+
+    .panel-top-bar {
+      display: flex;
+      justify-content: space-between;
+      align-items: flex-start;
+      gap: 8px;
+      margin-bottom: 12px;
+    }
+
+    .panel h1 {
+      font-size: 1.12rem;
+      margin: 0 0 2px;
+      color: var(--accent);
+    }
+
+    .panel p.subtitle {
+      font-size: 0.8rem;
+      color: var(--muted);
+      margin: 0;
+    }
+
+    .user-bar {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 8px;
+      background: #f9fafb;
+      border: 1px solid #e5e7eb;
+      border-radius: 8px;
+      padding: 6px 10px;
+      margin-bottom: 10px;
+      font-size: 0.78rem;
+      color: #374151;
+    }
+
+    .role-badge {
+      display: inline-block;
+      padding: 2px 8px;
+      border-radius: 999px;
+      font-size: 0.72rem;
+      font-weight: 700;
+      margin-left: 6px;
+    }
+
+    .role-admin {
+      background: #fef3c7;
+      color: #92400e;
+      border: 1px solid #f59e0b;
+    }
+
+    .role-user {
+      background: #e0e7ff;
+      color: #3730a3;
+      border: 1px solid #818cf8;
+    }
+
+    .top-actions {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 6px;
+      margin-bottom: 14px;
+    }
+
+    .form-group {
+      margin-bottom: 12px;
+    }
+
+    label {
+      display: block;
+      font-size: 0.85rem;
+      font-weight: 600;
+      margin-bottom: 4px;
+      color: #1f2937;
+    }
+
+    .input-with-btn {
+      display: flex;
+      gap: 6px;
+      align-items: stretch;
+    }
+
+    .date-cell-with-btn {
+      display: flex;
+      flex-direction: column;
+      gap: 4px;
+    }
+
+    .textarea-with-btn {
+      display: flex;
+      flex-direction: column;
+      gap: 6px;
+    }
+
+    .textarea-btn-row {
+      display: flex;
+      justify-content: flex-end;
+    }
+
+    select,
+    input[type="text"],
+    input[type="email"],
+    input[type="password"],
+    input[type="number"],
+    input[type="date"],
+    textarea {
+      width: 100%;
+      padding: 8px 10px;
+      border: 1px solid var(--border);
+      border-radius: 8px;
+      font-family: inherit;
+      font-size: 0.9rem;
+      background: #fff;
+      color: var(--text);
+    }
+
+    textarea {
+      resize: vertical;
+      min-height: 64px;
+    }
+
+    .grid-3 {
+      display: grid;
+      grid-template-columns: 1fr 1fr 1fr;
+      gap: 8px;
+    }
+
+    .section-divider {
+      border: 0;
+      border-top: 1px solid #e5e7eb;
+      margin: 14px 0;
+    }
+
+    .btn-row {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+      margin-top: 14px;
+    }
+
+    button {
+      font-family: inherit;
+      font-size: 0.86rem;
+      font-weight: 600;
+      padding: 8px 12px;
+      border-radius: 8px;
+      border: 1px solid transparent;
+      cursor: pointer;
+      transition: background 0.15s ease, transform 0.05s ease;
+    }
+
+    button:active {
+      transform: scale(0.99);
+    }
+
+    button:disabled {
+      opacity: 0.6;
+      cursor: not-allowed;
+    }
+
+    .btn-primary {
+      background: var(--accent);
+      color: #fff;
+    }
+
+    .btn-primary:hover:not(:disabled) {
+      background: var(--accent-hover);
+    }
+
+    .btn-db {
+      background: var(--db);
+      color: #fff;
+    }
+
+    .btn-db:hover:not(:disabled) {
+      background: var(--db-hover);
+    }
+
+    .btn-sm {
+      padding: 6px 10px;
+      font-size: 0.78rem;
+    }
+
+    .btn-secondary {
+      background: #f3f4f6;
+      color: #111827;
+      border-color: var(--border);
+    }
+
+    .btn-secondary:hover:not(:disabled) {
+      background: #e5e7eb;
+    }
+
+    .btn-dev {
+      background: #fff7ed;
+      color: #7c2d12;
+      border: 1px solid #fdba74;
+      padding: 6px 8px;
+      font-size: 0.75rem;
+      white-space: nowrap;
+      border-radius: 8px;
+    }
+
+    .btn-dev:hover {
+      background: #ffedd5;
+    }
+
+    .btn-dev-xs {
+      padding: 4px 6px;
+      font-size: 0.7rem;
+      text-align: center;
+    }
+
+    .hint {
+      font-size: 0.78rem;
+      color: var(--muted);
+      margin-top: 4px;
+    }
+
+    .status-note {
+      font-size: 0.78rem;
+      color: #1f2937;
+      background: #f9fafb;
+      border: 1px solid #e5e7eb;
+      border-radius: 8px;
+      padding: 8px 10px;
+      margin-top: 8px;
+      display: none;
+    }
+
+    .status-note.visible {
+      display: block;
+    }
+
+    /* Preview / Printable Sheet */
+    .preview-wrapper {
+      display: flex;
+      justify-content: center;
+    }
+
+    .letter-sheet {
+      width: 210mm;
+      min-height: 297mm;
+      background: #ffffff;
+      color: #000000;
+      padding: 14mm 16mm;
+      box-shadow: 0 6px 24px rgba(0, 0, 0, 0.08);
+      border: 1px solid #e5e7eb;
+      font-size: 13.5px;
+      line-height: 1.52;
+    }
+
+    /* Logo Header Block */
+    .logo-header {
+      text-align: center;
+      border-bottom: 2px solid #111827;
+      padding-bottom: 10px;
+      margin-bottom: 14px;
+    }
+
+    .logo-lockup {
+      display: inline-flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      gap: 6px;
+    }
+
+    .logo-img {
+      max-height: 64px;
+      max-width: 140px;
+      object-fit: contain;
+      display: none;
+    }
+
+    .logo-img.visible {
+      display: block;
+    }
+
+    .jai-shri-mataji {
+      font-size: 16px;
+      font-weight: 700;
+      letter-spacing: 0.3px;
+      color: #000000;
+      border: 1.5px solid #111827;
+      border-radius: 999px;
+      padding: 2px 16px;
+      background: #fffbeb;
+    }
+
+    .meta-row {
+      display: flex;
+      justify-content: space-between;
+      align-items: flex-start;
+      margin-bottom: 10px;
+      gap: 16px;
+    }
+
+    .to-block {
+      margin-bottom: 10px;
+    }
+
+    .applicant-line {
+      font-weight: 700;
+      margin: 8px 0;
+    }
+
+    .subject-line {
+      font-weight: 700;
+      margin: 10px 0 12px;
+    }
+
+    .body-para {
+      text-align: justify;
+      margin: 0 0 10px;
+      text-indent: 24px;
+    }
+
+    .route-box {
+      margin: 8px 0 12px;
+    }
+
+    .route-title {
+      font-weight: 700;
+      margin-bottom: 4px;
+    }
+
+    .route-line {
+      min-height: 22px;
+      margin-bottom: 6px;
+      padding-bottom: 2px;
+    }
+
+    .footer-block {
+      margin-top: 22px;
+      display: flex;
+      justify-content: space-between;
+      align-items: flex-end;
+    }
+
+    .website-line {
+      font-weight: 600;
+      margin-top: 12px;
+    }
+
+    .sign-block {
+      text-align: right;
+      min-width: 210px;
+    }
+
+    .sign-lines {
+      margin-top: 28px;
+      line-height: 1.8;
+    }
+
+    /* No line when empty */
+    .blank-fill {
+      display: inline-block;
+      border-bottom: none;
+      min-width: 85px;
+      height: 1.15em;
+      vertical-align: baseline;
+    }
+
+    .blank-fill.wide {
+      min-width: 185px;
+    }
+
+    .blank-fill.short {
+      min-width: 44px;
+    }
+
+    /* No underline when filled */
+    .filled-val {
+      font-weight: 600;
+      padding: 0 3px;
+      border-bottom: none;
+    }
+
+    /* Search & Saved Records Table Card */
+    .records-card {
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 18px 20px;
+      box-shadow: 0 2px 8px rgba(0, 0, 0, 0.04);
+    }
+
+    .records-card h2 {
+      font-size: 1.05rem;
+      margin: 0 0 12px;
+      color: var(--accent);
+    }
+
+    .centre-add-box {
+      background: #f9fafb;
+      border: 1px solid #e5e7eb;
+      border-radius: 10px;
+      padding: 14px;
+      margin-bottom: 14px;
+    }
+
+    .centre-add-box h3 {
+      font-size: 0.92rem;
+      margin: 0 0 10px;
+      color: #111827;
+    }
+
+    .centre-grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 8px;
+      margin-bottom: 10px;
+    }
+
+    .admin-grid {
+      display: grid;
+      grid-template-columns: 1.3fr 1.3fr 1fr auto;
+      gap: 8px;
+      align-items: end;
+      margin-bottom: 10px;
+    }
+
+    .search-grid {
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      gap: 8px;
+      margin-bottom: 10px;
+    }
+
+    .search-actions {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+      margin-bottom: 12px;
+    }
+
+    .table-wrap {
+      overflow-x: auto;
+      border: 1px solid #e5e7eb;
+      border-radius: 8px;
+    }
+
+    table.records-table {
+      width: 100%;
+      border-collapse: collapse;
+      font-size: 0.85rem;
+      background: #fff;
+    }
+
+    table.records-table th,
+    table.records-table td {
+      padding: 8px 10px;
+      border-bottom: 1px solid #e5e7eb;
+      text-align: left;
+      vertical-align: middle;
+    }
+
+    table.records-table th {
+      background: #f9fafb;
+      font-weight: 700;
+      color: #1f2937;
+    }
+
+    table.records-table tr:last-child td {
+      border-bottom: none;
+    }
+
+    .received-cell {
+      display: flex;
+      flex-direction: column;
+      gap: 6px;
+      min-width: 170px;
+    }
+
+    .received-link {
+      display: inline-block;
+      font-size: 0.78rem;
+      font-weight: 700;
+      color: #15803d;
+      text-decoration: underline;
+    }
+
+    .received-upload-label {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      padding: 4px 8px;
+      font-size: 0.75rem;
+      font-weight: 600;
+      border-radius: 6px;
+      border: 1px solid #cbd5e1;
+      background: #f8fafc;
+      color: #0f172a;
+      cursor: pointer;
+    }
+
+    .received-upload-label:hover {
+      background: #e2e8f0;
+    }
+
+    .received-file-input {
+      display: none;
+    }
+
+    @media (max-width: 1024px) {
+      .app-container {
+        grid-template-columns: 1fr;
+      }
+      .panel {
+        position: static;
+        max-height: none;
+      }
+      .letter-sheet {
+        width: 100%;
+        min-height: auto;
+        padding: 18px;
+      }
+      .search-grid,
+      .centre-grid,
+      .admin-grid {
+        grid-template-columns: 1fr 1fr;
+      }
+    }
+
+    @media print {
+      body {
+        background: #fff;
+      }
+      .top-query-banner,
+      .auth-screen,
+      .panel,
+      .records-card {
+        display: none !important;
+      }
+      .app-container,
+      .right-column {
+        display: block;
+        padding: 0;
+        margin: 0;
+        max-width: none;
+      }
+      .preview-wrapper {
+        display: block;
+      }
+      .letter-sheet {
+        width: 100%;
+        min-height: auto;
+        border: none;
+        box-shadow: none;
+        padding: 8mm 10mm;
+      }
+    }
+  </style>
+</head>
+<body>
+  <!-- Top UI Support Contact (Not inside the printable letter) -->
+  <header class="top-query-banner">
+    Dashrat Sabale - +91 99222 62271 - for any queries
+  </header>
+
+  <!-- Login Screen (Email & Password Only) -->
+  <section class="auth-screen" id="authScreen">
+    <div class="auth-card">
+      <h1>Login / लॉगिन</h1>
+      <p class="sub">परवानगी पत्र व PDF सेव्ह करण्यासाठी ईमेल आणि पासवर्डने लॉगिन करा.</p>
+
+      <div class="form-group">
+        <label for="authEmailInput">Email / ईमेल</label>
+        <input type="email" id="authEmailInput" placeholder="name@example.com" />
+      </div>
+
+      <div class="form-group">
+        <label for="authPasswordInput">Password / पासवर्ड</label>
+        <input type="password" id="authPasswordInput" placeholder="••••••••" />
+      </div>
+
+      <div class="btn-row">
+        <button type="button" class="btn-primary" id="loginBtn" style="flex: 1;">Login / लॉगिन</button>
+        <button type="button" class="btn-secondary" id="signupBtn">Sign Up / नोंदणी</button>
+      </div>
+
+      <div class="status-note" id="authStatusNote"></div>
+    </div>
+  </section>
+
+  <!-- Main Generator & Table Workspace -->
+  <div class="app-container hidden" id="mainApp">
+    <!-- Left Controls -->
+    <aside class="panel">
+      <div class="user-bar">
+        <div>
+          <span id="loggedInUserLabel">Logged in</span>
+          <span id="userRoleBadge" class="role-badge role-user">User</span>
+        </div>
+        <button type="button" class="btn-secondary btn-sm" id="logoutBtn">Logout</button>
+      </div>
+
+      <div id="userExpiryNotice" class="status-note"></div>
+
+      <div class="panel-top-bar">
+        <div>
+          <h1 id="panelTitle">परवानगी पत्र जनरेटर</h1>
+          <p class="subtitle" id="panelSubtitle">पत्र निवडा व माहिती भरा. रिकामी जागा हाताने लिहिण्यासाठी कोरी राहील.</p>
+        </div>
+      </div>
+
+      <div class="top-actions">
+        <button type="button" class="btn-primary btn-sm" id="downloadPdfTopBtn">PDF / प्रिंट</button>
+        <button type="button" class="btn-db btn-sm" id="saveSupabaseTopBtn">Save PDF</button>
+      </div>
+
+      <div class="form-group">
+        <label for="letterLang" id="langLabel">पत्र भाषा निवडा (Letter Language)</label>
+        <select id="letterLang">
+          <option value="mr">मराठी (Marathi)</option>
+          <option value="hi">हिन्दी (Hindi)</option>
+          <option value="en">English (इंग्रजी)</option>
+        </select>
+      </div>
+
+      <div class="form-group">
+        <label for="letterType" id="typeLabel">१. पत्र प्रकार निवडा (Select Letter)</label>
+        <select id="letterType">
+          <option value="speaker">स्पीकर व रॅली परवाना (Speaker & Rally Permission)</option>
+          <option value="flex">डिजीटल बोर्ड / फ्लेक्स परवाना (Flex Permission)</option>
+          <option value="ground">मैदान / हॉल / कार्यालय परवाना (Ground Permission)</option>
+        </select>
+      </div>
+
+      <div class="form-group">
+        <label for="logoUpload" id="logoLabel">लोगो चित्र निवडा (Choose Logo Image)</label>
+        <div class="input-with-btn">
+          <input type="file" id="logoUpload" accept="image/*" />
+          <button type="button" class="btn-secondary" id="resetLogoBtn" title="फक्त जय श्री माताजी लोगो ठेवा">काढा</button>
+        </div>
+        <div class="hint" id="logoHint">लोगोमध्ये <strong>॥ जय श्री माताजी ॥</strong> समाविष्ट आहे; इतर लोगो फाइलही निवडता येईल किंवा <code>logo.png</code> वापरता येईल.</div>
+      </div>
+
+      <hr class="section-divider" />
+
+      <label id="dateSectionLabel">दिनांक (Letter Date)</label>
+      <div class="grid-3 form-group">
+        <div class="date-cell-with-btn">
+          <input type="text" id="letterDay" placeholder="दिन (DD)" maxlength="2" />
+          <button type="button" class="btn-dev btn-dev-xs" data-target="letterDay" title="देवनागरीत बदला">→ देवनागरी</button>
+        </div>
+        <div class="date-cell-with-btn">
+          <input type="text" id="letterMonth" placeholder="माह (MM)" maxlength="2" />
+          <button type="button" class="btn-dev btn-dev-xs" data-target="letterMonth" title="देवनागरीत बदला">→ देवनागरी</button>
+        </div>
+        <div class="date-cell-with-btn">
+          <input type="text" id="letterYear" placeholder="२०__" maxlength="4" />
+          <button type="button" class="btn-dev btn-dev-xs" data-target="letterYear" title="देवनागरीत बदला">→ देवनागरी</button>
+        </div>
+      </div>
+
+      <div id="dynamicFields"></div>
+
+      <div class="btn-row">
+        <button type="button" class="btn-primary" id="downloadPdfBottomBtn" style="flex: 1;">PDF तयार करा / प्रिंट</button>
+        <button type="button" class="btn-db" id="saveSupabaseBottomBtn">Save PDF</button>
+        <button type="button" class="btn-secondary" id="clearFieldsBtn">सर्व रिकामे करा</button>
+      </div>
+
+      <div class="status-note" id="shareStatusNote"></div>
+    </aside>
+
+    <!-- Right Column: Letter Preview + Search & Records Table + Admin User Expiry -->
+    <main class="right-column">
+      <div class="preview-wrapper">
+        <article class="letter-sheet" id="letterPreview"></article>
+      </div>
+
+      <section class="records-card hidden" id="adminExpirySection">
+        <h2>Admin — User Login Expiry & Renewal</h2>
+        <div class="admin-grid">
+          <div>
+            <label for="adminTargetUserId">User ID (UUID)</label>
+            <input type="text" id="adminTargetUserId" placeholder="User UUID from table or auth" />
+          </div>
+          <div>
+            <label for="adminTargetEmail">User Email</label>
+            <input type="email" id="adminTargetEmail" placeholder="user@example.com" />
+          </div>
+          <div>
+            <label for="adminExpiryDate">Valid Till (Expiry Date)</label>
+            <input type="date" id="adminExpiryDate" />
+          </div>
+          <div>
+            <button type="button" class="btn-db btn-sm" id="saveUserExpiryBtn">Set / Renew Expiry</button>
+          </div>
+        </div>
+        <div class="status-note" id="adminExpiryStatus"></div>
+        <div class="table-wrap" style="margin-top: 10px;">
+          <table class="records-table">
+            <thead>
+              <tr>
+                <th>User Email</th>
+                <th>User ID</th>
+                <th>Valid Till</th>
+                <th>Action</th>
+              </tr>
+            </thead>
+            <tbody id="adminUsersTableBody">
+              <tr>
+                <td colspan="4" style="text-align: center; color: #6b7280;">No user expiry records loaded yet.</td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+      </section>
+
+      <section class="records-card" id="recordsSection">
+        <h2>Saved Permission PDFs — Search & Table</h2>
+
+        <div class="centre-add-box">
+          <h3>Established Centre Near It (स्थापित केंद्राची माहिती)</h3>
+          <div class="centre-grid">
+            <div>
+              <label for="centreLocationPin">Location Pin</label>
+              <input type="text" id="centreLocationPin" placeholder="Google Maps Pin / Link / Code" />
+            </div>
+            <div>
+              <label for="centreAddress">Centre Address</label>
+              <input type="text" id="centreAddress" placeholder="केंद्राचा पत्ता" />
+            </div>
+            <div>
+              <label for="centreContact">Centre Contact</label>
+              <input type="text" id="centreContact" placeholder="संपर्क क्रमांक" />
+            </div>
+          </div>
+          <div class="search-actions" style="margin-bottom: 0;">
+            <button type="button" class="btn-db btn-sm" id="addCentreToSupabaseBtn">Add Established Centre to Supabase</button>
+          </div>
+        </div>
+
+        <div class="search-grid">
+          <div>
+            <label for="searchMonth">Month (माह / MM)</label>
+            <input type="text" id="searchMonth" placeholder="e.g. 12 किंवा १२" />
+          </div>
+          <div>
+            <label for="searchYear">Year (वर्ष / YYYY)</label>
+            <input type="text" id="searchYear" placeholder="e.g. 2026 किंवा २०२६" />
+          </div>
+          <div>
+            <label for="searchPoliceStation">Police Station</label>
+            <input type="text" id="searchPoliceStation" placeholder="पोलीस स्टेशन नाव" />
+          </div>
+          <div>
+            <label for="searchPlace">Place Name (ठिकाण)</label>
+            <input type="text" id="searchPlace" placeholder="ठिकाणाचे नाव" />
+          </div>
+        </div>
+
+        <div class="search-actions">
+          <button type="button" class="btn-db btn-sm" id="searchRecordsBtn">Search PDF</button>
+          <button type="button" class="btn-primary btn-sm" id="displayTableBtn">Display Table</button>
+          <button type="button" class="btn-secondary btn-sm" id="resetSearchBtn">Reset Filter</button>
+        </div>
+
+        <div class="hint" style="margin-bottom: 8px;">
+          Received Permission: Scanned PDF or Image allowed, max size <strong>1 MB</strong>. Uploaded received permission is displayed to everybody in the table.
+        </div>
+
+        <div class="status-note" id="tableStatusNote"></div>
+
+        <div class="table-wrap">
+          <table class="records-table">
+            <thead>
+              <tr>
+                <th>Program Date</th>
+                <th>Police Station</th>
+                <th>Program Place</th>
+                <th>PDF</th>
+                <th>Received Permission (Max 1 MB)</th>
+              </tr>
+            </thead>
+            <tbody id="recordsTableBody">
+              <tr>
+                <td colspan="5" style="text-align: center; color: #6b7280;">Click "Display Table" or "Search PDF" to load records.</td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+      </section>
+    </main>
+  </div>
+
+  <script>
+    const SUPABASE_URL = "https://vnjvqulowcmnkskoqyhp.supabase.co";
+    const SUPABASE_ANON_KEY = "sb_publishable_sjb9f3aHYnPISHYxotfDAg_Ab4p9wOK";
+    const ADMIN_EMAIL = "selfrealisationsahajayoga@gmail.com";
+    const SAVE_PDF_PASSWORD = "Save@123#";
+    const PDF_BUCKET = "permission-pdfs";
+    const MAX_RECEIVED_BYTES = 1024 * 1024; // 1 MB
+
+    const DEFAULT_SIGNATORY_BY_LANG = {
+      mr: "दशरथ साबळे",
+      hi: "दशरथ साबले",
+      en: "Dashrat Sabale"
+    };
+
+    const authScreenEl = document.getElementById("authScreen");
+    const mainAppEl = document.getElementById("mainApp");
+    const authEmailInput = document.getElementById("authEmailInput");
+    const authPasswordInput = document.getElementById("authPasswordInput");
+    const loginBtn = document.getElementById("loginBtn");
+    const signupBtn = document.getElementById("signupBtn");
+    const logoutBtn = document.getElementById("logoutBtn");
+    const authStatusNote = document.getElementById("authStatusNote");
+    const loggedInUserLabel = document.getElementById("loggedInUserLabel");
+    const userRoleBadge = document.getElementById("userRoleBadge");
+    const userExpiryNotice = document.getElementById("userExpiryNotice");
+
+    const adminExpirySection = document.getElementById("adminExpirySection");
+    const adminTargetUserIdEl = document.getElementById("adminTargetUserId");
+    const adminTargetEmailEl = document.getElementById("adminTargetEmail");
+    const adminExpiryDateEl = document.getElementById("adminExpiryDate");
+    const saveUserExpiryBtn = document.getElementById("saveUserExpiryBtn");
+    const adminExpiryStatusEl = document.getElementById("adminExpiryStatus");
+    const adminUsersTableBody = document.getElementById("adminUsersTableBody");
+
+    const letterLangEl = document.getElementById("letterLang");
+    const letterTypeEl = document.getElementById("letterType");
+    const dynamicFieldsEl = document.getElementById("dynamicFields");
+    const previewEl = document.getElementById("letterPreview");
+    const logoUploadEl = document.getElementById("logoUpload");
+    const resetLogoBtn = document.getElementById("resetLogoBtn");
+    const downloadPdfTopBtn = document.getElementById("downloadPdfTopBtn");
+    const downloadPdfBottomBtn = document.getElementById("downloadPdfBottomBtn");
+    const saveSupabaseTopBtn = document.getElementById("saveSupabaseTopBtn");
+    const saveSupabaseBottomBtn = document.getElementById("saveSupabaseBottomBtn");
+    const clearFieldsBtn = document.getElementById("clearFieldsBtn");
+    const shareStatusNote = document.getElementById("shareStatusNote");
+
+    const centreLocationPinEl = document.getElementById("centreLocationPin");
+    const centreAddressEl = document.getElementById("centreAddress");
+    const centreContactEl = document.getElementById("centreContact");
+    const addCentreToSupabaseBtn = document.getElementById("addCentreToSupabaseBtn");
+
+    const searchMonthEl = document.getElementById("searchMonth");
+    const searchYearEl = document.getElementById("searchYear");
+    const searchPoliceStationEl = document.getElementById("searchPoliceStation");
+    const searchPlaceEl = document.getElementById("searchPlace");
+    const searchRecordsBtn = document.getElementById("searchRecordsBtn");
+    const displayTableBtn = document.getElementById("displayTableBtn");
+    const resetSearchBtn = document.getElementById("resetSearchBtn");
+    const recordsTableBody = document.getElementById("recordsTableBody");
+    const tableStatusNote = document.getElementById("tableStatusNote");
+
+    const sbClient = window.supabase
+      ? window.supabase.createClient(SUPABASE_URL, SUPABASE_ANON_KEY)
+      : null;
+
+    let currentSession = null;
+    let isCurrentUserAdmin = false;
+    let isUserAccessExpired = false;
+    let customLogoDataUrl = "";
+    let loadedRecords = [];
+    let managedUsers = [];
+
+    function showAuthStatus(msg) {
+      authStatusNote.textContent = msg;
+      authStatusNote.classList.add("visible");
+    }
+
+    function showStatus(msg) {
+      shareStatusNote.textContent = msg;
+      shareStatusNote.classList.add("visible");
+    }
+
+    function showTableStatus(msg) {
+      tableStatusNote.textContent = msg;
+      tableStatusNote.classList.add("visible");
+    }
+
+    function showAdminStatus(msg) {
+      adminExpiryStatusEl.textContent = msg;
+      adminExpiryStatusEl.classList.add("visible");
+    }
+
+    function setAccessControlsEnabled(enabled) {
+      saveSupabaseTopBtn.disabled = !enabled;
+      saveSupabaseBottomBtn.disabled = !enabled;
+      addCentreToSupabaseBtn.disabled = !enabled;
+      downloadPdfTopBtn.disabled = !enabled;
+      downloadPdfBottomBtn.disabled = !enabled;
+    }
+
+    async function enforceUserExpiry(user) {
+      const email = (user.email || "").toLowerCase();
+      isCurrentUserAdmin = email === ADMIN_EMAIL.toLowerCase();
+      isUserAccessExpired = false;
+
+      loggedInUserLabel.textContent = user.email || "Authenticated";
+      if (isCurrentUserAdmin) {
+        userRoleBadge.textContent = "Admin";
+        userRoleBadge.className = "role-badge role-admin";
+        adminExpirySection.classList.remove("hidden");
+        userExpiryNotice.textContent = "Admin Account: You can set and renew user login expiry dates.";
+        userExpiryNotice.classList.add("visible");
+        setAccessControlsEnabled(true);
+        await fetchManagedUsers();
+        return;
+      }
+
+      userRoleBadge.textContent = "User";
+      userRoleBadge.className = "role-badge role-user";
+      adminExpirySection.classList.add("hidden");
+
+      try {
+        const { data, error } = await sbClient
+          .from("user_access_expiry")
+          .select("*")
+          .eq("user_id", user.id)
+          .maybeSingle();
+
+        if (error) {
+          userExpiryNotice.textContent = "Expiry check notice: " + error.message;
+          userExpiryNotice.classList.add("visible");
+          setAccessControlsEnabled(true);
+          return;
+        }
+
+        if (!data) {
+          await sbClient.from("user_access_expiry").upsert({
+            user_id: user.id,
+            email: user.email || "",
+            expires_at: null
+          });
+          userExpiryNotice.textContent = "User account active (no expiry date set yet).";
+          userExpiryNotice.classList.add("visible");
+          setAccessControlsEnabled(true);
+          return;
+        }
+
+        if (data.expires_at) {
+          const expDate = new Date(data.expires_at);
+          const now = new Date();
+          const formatted = expDate.toLocaleDateString("en-CA");
+          if (expDate.getTime() < now.getTime()) {
+            isUserAccessExpired = true;
+            setAccessControlsEnabled(false);
+            userExpiryNotice.textContent = `Account expired on ${formatted}. Contact admin (${ADMIN_EMAIL}) to renew.`;
+            userExpiryNotice.classList.add("visible");
+            showAuthStatus(`Login expired on ${formatted}. Please contact admin (${ADMIN_EMAIL}) to renew access.`);
+            return;
+          }
+          userExpiryNotice.textContent = `Account valid till: ${formatted}`;
+          userExpiryNotice.classList.add("visible");
+        } else {
+          userExpiryNotice.textContent = "Account active.";
+          userExpiryNotice.classList.add("visible");
+        }
+        setAccessControlsEnabled(true);
+      } catch (err) {
+        userExpiryNotice.textContent = "Unable to verify expiry right now.";
+        userExpiryNotice.classList.add("visible");
+        setAccessControlsEnabled(true);
+      }
+    }
+
+    async function fetchManagedUsers() {
+      if (!sbClient || !isCurrentUserAdmin) return;
+      try {
+        const { data, error } = await sbClient
+          .from("user_access_expiry")
+          .select("*")
+          .order("updated_at", { ascending: false });
+        if (error) {
+          showAdminStatus("Error loading users: " + error.message);
+          return;
+        }
+        managedUsers = data || [];
+        renderAdminUsersTable(managedUsers);
+      } catch (err) {
+        showAdminStatus(err?.message || "Failed to load users.");
+      }
+    }
+
+    function renderAdminUsersTable(users) {
+      if (!users || users.length === 0) {
+        adminUsersTableBody.innerHTML = `
+          <tr>
+            <td colspan="4" style="text-align: center; color: #6b7280;">No users found in user_access_expiry.</td>
+          </tr>
+        `;
+        return;
+      }
+
+      adminUsersTableBody.innerHTML = users.map((u) => {
+        const expDisplay = u.expires_at ? new Date(u.expires_at).toLocaleDateString("en-CA") : "No Expiry";
+        return `
+          <tr>
+            <td>${escapeHtml(u.email || "-")}</td>
+            <td style="font-size: 0.75rem;">${escapeHtml(u.user_id || "-")}</td>
+            <td>${escapeHtml(expDisplay)}</td>
+            <td>
+              <button type="button" class="btn-secondary btn-sm select-user-btn" data-uid="${escapeHtml(u.user_id)}" data-email="${escapeHtml(u.email || "")}" data-exp="${escapeHtml(u.expires_at ? new Date(u.expires_at).toISOString().slice(0, 10) : "")}">Select / Renew</button>
+            </td>
+          </tr>
+        `;
+      }).join("");
+
+      adminUsersTableBody.querySelectorAll(".select-user-btn").forEach((btn) => {
+        btn.addEventListener("click", () => {
+          adminTargetUserIdEl.value = btn.getAttribute("data-uid") || "";
+          adminTargetEmailEl.value = btn.getAttribute("data-email") || "";
+          adminExpiryDateEl.value = btn.getAttribute("data-exp") || "";
+        });
+      });
+    }
+
+    async function saveOrRenewUserExpiry() {
+      if (!sbClient || !currentSession?.user || !isCurrentUserAdmin) {
+        showAdminStatus("Only admin can set or renew user expiry.");
+        return;
+      }
+      const targetUserId = adminTargetUserIdEl.value.trim();
+      const targetEmail = adminTargetEmailEl.value.trim();
+      const expiryDateVal = adminExpiryDateEl.value;
+
+      if (!targetUserId || !targetEmail || !expiryDateVal) {
+        showAdminStatus("Please enter User ID, User Email, and Expiry Date.");
+        return;
+      }
+
+      saveUserExpiryBtn.disabled = true;
+      try {
+        const endOfDayIso = new Date(`${expiryDateVal}T23:59:59.999Z`).toISOString();
+        const { error } = await sbClient
+          .from("user_access_expiry")
+          .upsert({
+            user_id: targetUserId,
+            email: targetEmail,
+            expires_at: endOfDayIso,
+            updated_at: new Date().toISOString(),
+            renewed_by: currentSession.user.email
+          }, { onConflict: "user_id" });
+
+        if (error) {
+          throw new Error(error.message);
+        }
+
+        showAdminStatus(`Saved expiry for ${targetEmail} valid till ${expiryDateVal}.`);
+        await fetchManagedUsers();
+      } catch (err) {
+        showAdminStatus("Error saving expiry: " + (err?.message || "Unknown error"));
+      } finally {
+        saveUserExpiryBtn.disabled = false;
+      }
+    }
+
+    saveUserExpiryBtn.addEventListener("click", saveOrRenewUserExpiry);
+
+    async function handleAuth(mode) {
+      if (!sbClient) {
+        showAuthStatus("Supabase client not initialized.");
+        return;
+      }
+      const email = authEmailInput.value.trim();
+      const password = authPasswordInput.value;
+      if (!email || !password) {
+        showAuthStatus("कृपया ईमेल आणि पासवर्ड भरा.");
+        return;
+      }
+      loginBtn.disabled = true;
+      signupBtn.disabled = true;
+      try {
+        const res = mode === "signup"
+          ? await sbClient.auth.signUp({ email, password })
+          : await sbClient.auth.signInWithPassword({ email, password });
+
+        if (res.error) {
+          showAuthStatus(res.error.message);
+          return;
+        }
+        if (mode === "signup" && !res.data.session) {
+          showAuthStatus("नोंदणी यशस्वी. ईमेल तपासा किंवा पुष्टी झाल्यावर लॉगिन करा.");
+          return;
+        }
+        currentSession = res.data.session;
+        await onLoggedIn();
+      } catch (err) {
+        showAuthStatus(err?.message || "लॉगिन करताना त्रुटी आली.");
+      } finally {
+        loginBtn.disabled = false;
+        signupBtn.disabled = false;
+      }
+    }
+
+    async function onLoggedIn() {
+      if (!currentSession?.user) return;
+      await enforceUserExpiry(currentSession.user);
+      if (isUserAccessExpired) {
+        await sbClient.auth.signOut();
+        currentSession = null;
+        return;
+      }
+      authScreenEl.classList.add("hidden");
+      mainAppEl.classList.remove("hidden");
+      await fetchAndRenderRecords({});
+    }
+
+    loginBtn.addEventListener("click", () => handleAuth("login"));
+    signupBtn.addEventListener("click", () => handleAuth("signup"));
+
+    logoutBtn.addEventListener("click", async () => {
+      if (sbClient) {
+        await sbClient.auth.signOut();
+      }
+      currentSession = null;
+      isCurrentUserAdmin = false;
+      mainAppEl.classList.add("hidden");
+      authScreenEl.classList.remove("hidden");
+      authPasswordInput.value = "";
+    });
+
+    (function restoreSessionIfAvailable() {
+      if (sbClient) {
+        sbClient.auth.getSession().then(({ data }) => {
+          if (data?.session) {
+            currentSession = data.session;
+            onLoggedIn();
+          }
+        });
+      }
+    })();
+
+    const probeImg = new Image();
+    probeImg.onload = () => {
+      if (!customLogoDataUrl) {
+        customLogoDataUrl = "logo.png";
+        render();
+      }
+    };
+    probeImg.src = "logo.png";
+
+    logoUploadEl.addEventListener("change", (e) => {
+      const file = e.target.files?.[0];
+      if (!file) return;
+      const reader = new FileReader();
+      reader.onload = () => {
+        customLogoDataUrl = String(reader.result || "");
+        render();
+      };
+      reader.readAsDataURL(file);
+    });
+
+    resetLogoBtn.addEventListener("click", () => {
+      customLogoDataUrl = "";
+      logoUploadEl.value = "";
+      render();
+    });
+
+    const uiStrings = {
+      mr: {
+        htmlLang: "mr",
+        title: "परवानगी पत्र जनरेटर",
+        subtitle: "पत्र निवडा व माहिती भरा. रिकामी जागा हाताने लिहिण्यासाठी कोरी राहील.",
+        langLabel: "पत्र भाषा निवडा (Letter Language)",
+        typeLabel: "१. पत्र प्रकार निवडा (Select Letter)",
+        logoLabel: "लोगो चित्र निवडा (Choose Logo Image)",
+        logoHint: "लोगोमध्ये <strong>॥ जय श्री माताजी ॥</strong> समाविष्ट आहे; इतर लोगो फाइलही निवडता येईल किंवा <code>logo.png</code> वापरता येईल.",
+        dateSectionLabel: "दिनांक (Letter Date)",
+        dayPh: "दिन (DD)",
+        monthPh: "माह (MM)",
+        yearPh: "२०__",
+        devBtn: "→ देवनागरी",
+        pdfTop: "PDF / प्रिंट",
+        pdfBottom: "PDF तयार करा / प्रिंट",
+        clearBtn: "सर्व रिकामे करा",
+        emblem: "॥ जय श्री माताजी ॥",
+        types: {
+          speaker: "स्पीकर व रॅली परवाना (Speaker & Rally Permission)",
+          flex: "डिजीटल बोर्ड / फ्लेक्स परवाना (Flex Permission)",
+          ground: "मैदान / हॉल / कार्यालय परवाना (Ground Permission)"
+        },
+        fields: {
+          policeStation: { label: "पोलीस स्टेशन (Police Station)", placeholder: "पोलीस स्टेशनचे नाव" },
+          policeAddress: { label: "पोलीस स्टेशन पत्ता / शहर", placeholder: "पत्ता किंवा तालुका/जिल्हा" },
+          eventDay: { label: "कार्यक्रम दिनांक (दिन)", placeholder: "DD" },
+          eventMonth: { label: "कार्यक्रम दिनांक (माह)", placeholder: "MM" },
+          eventYear: { label: "कार्यक्रम दिनांक (२०__)", placeholder: "२०__" },
+          eventWeekday: { label: "कार्यक्रम वार", placeholder: "उदा. रविवार" },
+          eventTime: { label: "सायंकाळी वेळ (वाजता)", placeholder: "उदा. ६.००" },
+          venue: { label: "कार्यक्रमाचे ठिकाण", placeholder: "ठिकाणाचे नाव" },
+          speakerFromDay: { label: "स्पीकर परवाना पासून (दिन)", placeholder: "DD" },
+          speakerFromMonth: { label: "स्पीकर परवाना पासून (माह)", placeholder: "MM" },
+          speakerFromYear: { label: "स्पीकर परवाना पासून (२०__)", placeholder: "२०__" },
+          speakerToDay: { label: "स्पीकर परवाना पर्यंत (दिन)", placeholder: "DD" },
+          speakerToMonth: { label: "स्पीकर परवाना पर्यंत (माह)", placeholder: "MM" },
+          speakerToYear: { label: "स्पीकर परवाना पर्यंत (२०__)", placeholder: "२०__" },
+          rallyDay: { label: "शोभायात्रा/दिंडी दिनांक (दिन)", placeholder: "DD" },
+          rallyMonth: { label: "शोभायात्रा/दिंडी दिनांक (माह)", placeholder: "MM" },
+          rallyYear: { label: "शोभायात्रा/दिंडी दिनांक (२०__)", placeholder: "२०__" },
+          rallyWeekday: { label: "शोभायात्रा/दिंडी वार", placeholder: "वार" },
+          rallyTime: { label: "शोभायात्रा/दिंडी वेळ (वाजल्यापासून)", placeholder: "वेळ" },
+          routeText: { label: "शोभायात्रा / दिंडीचा मार्ग", placeholder: "मार्ग लिहा (रिकामे सोडल्यास कोरी ओळ येईल)" },
+          addressee: { label: "प्रति, मा. (अधिकारी / संस्था)", placeholder: "उदा. मुख्याधिकारी / आयुक्त" },
+          boardCount: { label: "डिजीटल बोर्ड संख्या", placeholder: "संख्या" },
+          signatory: { label: "स्वाक्षरी / नाव (आपला विश्वासू)", placeholder: "दशरथ साबळे" },
+          groundAddressee: { label: "प्रति, मा. (प्राचार्य / सरपंच / आयुक्त / विश्वस्त)", placeholder: "अधिकारी किंवा संस्थेचे नाव" },
+          groundVenue: { label: "ठिकाण (मैदान / हॉल / शाळा / कार्यालय)", placeholder: "ठिकाण" },
+          reqDay: { label: "आवश्यक दि. (दिन)", placeholder: "DD" },
+          reqMonth: { label: "आवश्यक दि. (माह)", placeholder: "MM" },
+          reqYear: { label: "आवश्यक दि. (२०__)", placeholder: "२०__" },
+          reqWeekday: { label: "आवश्यक वार", placeholder: "वार" },
+          durationTime: { label: "वेळ", placeholder: "वेळ" }
+        }
+      },
+      hi: {
+        htmlLang: "hi",
+        title: "अनुमति पत्र जनरेटर",
+        subtitle: "पत्र चुनें और विवरण भरें। खाली स्थान हाथ से लिखने के लिए कोरा रहेगा।",
+        langLabel: "पत्र भाषा चुनें (Letter Language)",
+        typeLabel: "१. पत्र प्रकार चुनें (Select Letter)",
+        logoLabel: "लोगो चित्र चुनें (Choose Logo Image)",
+        logoHint: "लोगो में <strong>॥ जय श्री माताजी ॥</strong> शामिल है; अन्य लोगो फ़ाइल भी चुन सकते हैं या <code>logo.png</code> रख सकते हैं।",
+        dateSectionLabel: "दिनांक (Letter Date)",
+        dayPh: "दिन (DD)",
+        monthPh: "माह (MM)",
+        yearPh: "२०__",
+        devBtn: "→ देवनागरी",
+        pdfTop: "PDF / प्रिंट",
+        pdfBottom: "PDF बनाएं / प्रिंट",
+        clearBtn: "सभी खाली करें",
+        emblem: "॥ जय श्री माताजी ॥",
+        types: {
+          speaker: "स्पीकर व रैली अनुमति (Speaker & Rally Permission)",
+          flex: "डिजिटल बोर्ड / फ्लेक्स अनुमति (Flex Permission)",
+          ground: "मैदान / हॉल / कार्यालय अनुमति (Ground Permission)"
+        },
+        fields: {
+          policeStation: { label: "पुलिस स्टेशन (Police Station)", placeholder: "पुलिस स्टेशन का नाम" },
+          policeAddress: { label: "पुलिस स्टेशन पता / शहर", placeholder: "पता या तहसील/जिला" },
+          eventDay: { label: "कार्यक्रम दिनांक (दिन)", placeholder: "DD" },
+          eventMonth: { label: "कार्यक्रम दिनांक (माह)", placeholder: "MM" },
+          eventYear: { label: "कार्यक्रम दिनांक (२०__)", placeholder: "२०__" },
+          eventWeekday: { label: "कार्यक्रम वार", placeholder: "उदा. रविवार" },
+          eventTime: { label: "सायं समय (बजे)", placeholder: "उदा. ६.००" },
+          venue: { label: "कार्यक्रम का स्थान", placeholder: "स्थान का नाम" },
+          speakerFromDay: { label: "स्पीकर अनुमति से (दिन)", placeholder: "DD" },
+          speakerFromMonth: { label: "स्पीकर अनुमति से (माह)", placeholder: "MM" },
+          speakerFromYear: { label: "स्पीकर अनुमति से (२०__)", placeholder: "२०__" },
+          speakerToDay: { label: "स्पीकर अनुमति तक (दिन)", placeholder: "DD" },
+          speakerToMonth: { label: "स्पीकर अनुमति तक (माह)", placeholder: "MM" },
+          speakerToYear: { label: "स्पीकर अनुमति तक (२०__)", placeholder: "२०__" },
+          rallyDay: { label: "शोभायात्रा / रैली दिनांक (दिन)", placeholder: "DD" },
+          rallyMonth: { label: "शोभायात्रा / रैली दिनांक (माह)", placeholder: "MM" },
+          rallyYear: { label: "शोभायात्रा / रैली दिनांक (२०__)", placeholder: "२०__" },
+          rallyWeekday: { label: "शोभायात्रा / रैली वार", placeholder: "वार" },
+          rallyTime: { label: "शोभायात्रा / रैली समय (बजे से)", placeholder: "समय" },
+          routeText: { label: "शोभायात्रा / रैली का मार्ग", placeholder: "मार्ग लिखें (खाली छोड़ने पर कोरी पंक्ति आएगी)" },
+          addressee: { label: "प्रति, मा. (अधिकारी / संस्था)", placeholder: "उदा. मुख्य अधिकारी / आयुक्त" },
+          boardCount: { label: "डिजिटल बोर्ड संख्या", placeholder: "संख्या" },
+          signatory: { label: "हस्ताक्षर / नाम (भवदीय)", placeholder: "दशरथ साबले" },
+          groundAddressee: { label: "प्रति, मा. (प्राचार्य / सरपंच / आयुक्त / ट्रस्टी)", placeholder: "अधिकारी या संस्था का नाम" },
+          groundVenue: { label: "स्थान (मैदान / हॉल / स्कूल / कार्यालय)", placeholder: "स्थान" },
+          reqDay: { label: "आवश्यक दि. (दिन)", placeholder: "DD" },
+          reqMonth: { label: "आवश्यक दि. (माह)", placeholder: "MM" },
+          reqYear: { label: "आवश्यक दि. (२०__)", placeholder: "२०__" },
+          reqWeekday: { label: "आवश्यक वार", placeholder: "वार" },
+          durationTime: { label: "समय", placeholder: "समय" }
+        }
+      },
+      en: {
+        htmlLang: "en",
+        title: "Permission Letter Generator",
+        subtitle: "Select a letter and fill details. Blank spaces remain open for handwriting.",
+        langLabel: "Letter Language",
+        typeLabel: "1. Select Letter Type",
+        logoLabel: "Choose Logo Image",
+        logoHint: "Logo lockup includes <strong>॥ जय श्री माताजी ॥</strong>; you can also choose another logo file or place <code>logo.png</code>.",
+        dateSectionLabel: "Letter Date",
+        dayPh: "Day (DD)",
+        monthPh: "Month (MM)",
+        yearPh: "20__",
+        devBtn: "→ देवनागरी",
+        pdfTop: "PDF / Print",
+        pdfBottom: "Generate PDF / Print",
+        clearBtn: "Clear All",
+        emblem: "॥ जय श्री माताजी ॥",
+        types: {
+          speaker: "Speaker & Rally Permission",
+          flex: "Digital Board / Flex Permission",
+          ground: "Ground / Hall / Office Permission"
+        },
+        fields: {
+          policeStation: { label: "Police Station", placeholder: "Police station name" },
+          policeAddress: { label: "Police Station Address / City", placeholder: "Address or taluka/district" },
+          eventDay: { label: "Event Date (Day)", placeholder: "DD" },
+          eventMonth: { label: "Event Date (Month)", placeholder: "MM" },
+          eventYear: { label: "Event Date (Year)", placeholder: "20__" },
+          eventWeekday: { label: "Event Day of Week", placeholder: "e.g. Sunday" },
+          eventTime: { label: "Evening Time", placeholder: "e.g. 6:00 PM" },
+          venue: { label: "Event Venue", placeholder: "Venue name" },
+          speakerFromDay: { label: "Speaker Permission From (Day)", placeholder: "DD" },
+          speakerFromMonth: { label: "Speaker Permission From (Month)", placeholder: "MM" },
+          speakerFromYear: { label: "Speaker Permission From (Year)", placeholder: "20__" },
+          speakerToDay: { label: "Speaker Permission To (Day)", placeholder: "DD" },
+          speakerToMonth: { label: "Speaker Permission To (Month)", placeholder: "MM" },
+          speakerToYear: { label: "Speaker Permission To (Year)", placeholder: "20__" },
+          rallyDay: { label: "Procession / Rally Date (Day)", placeholder: "DD" },
+          rallyMonth: { label: "Procession / Rally Date (Month)", placeholder: "MM" },
+          rallyYear: { label: "Procession / Rally Date (Year)", placeholder: "20__" },
+          rallyWeekday: { label: "Procession / Rally Day of Week", placeholder: "Day of week" },
+          rallyTime: { label: "Procession / Rally Start Time", placeholder: "Time" },
+          routeText: { label: "Procession / Rally Route", placeholder: "Enter route (a blank line appears if left empty)" },
+          addressee: { label: "To, Authority / Institution", placeholder: "e.g. Chief Officer / Commissioner" },
+          boardCount: { label: "Number of Digital Boards", placeholder: "Count" },
+          signatory: { label: "Signatory / Name (Yours faithfully)", placeholder: "Dashrat Sabale" },
+          groundAddressee: { label: "To, Principal / Sarpanch / Commissioner / Trustee", placeholder: "Authority or institution name" },
+          groundVenue: { label: "Venue (Ground / Hall / School / Office)", placeholder: "Venue" },
+          reqDay: { label: "Required Date (Day)", placeholder: "DD" },
+          reqMonth: { label: "Required Date (Month)", placeholder: "MM" },
+          reqYear: { label: "Required Date (Year)", placeholder: "20__" },
+          reqWeekday: { label: "Required Day of Week", placeholder: "Day of week" },
+          durationTime: { label: "Time", placeholder: "Time" }
+        }
+      }
+    };
+
+    const fieldConfigs = {
+      speaker: [
+        { id: "policeStation", key: "policeStation" },
+        { id: "policeAddress", key: "policeAddress" },
+        { id: "eventDay", key: "eventDay" },
+        { id: "eventMonth", key: "eventMonth" },
+        { id: "eventYear", key: "eventYear" },
+        { id: "eventWeekday", key: "eventWeekday" },
+        { id: "eventTime", key: "eventTime" },
+        { id: "venue", key: "venue" },
+        { id: "speakerFromDay", key: "speakerFromDay" },
+        { id: "speakerFromMonth", key: "speakerFromMonth" },
+        { id: "speakerFromYear", key: "speakerFromYear" },
+        { id: "speakerToDay", key: "speakerToDay" },
+        { id: "speakerToMonth", key: "speakerToMonth" },
+        { id: "speakerToYear", key: "speakerToYear" },
+        { id: "rallyDay", key: "rallyDay" },
+        { id: "rallyMonth", key: "rallyMonth" },
+        { id: "rallyYear", key: "rallyYear" },
+        { id: "rallyWeekday", key: "rallyWeekday" },
+        { id: "rallyTime", key: "rallyTime" },
+        { id: "routeText", key: "routeText", type: "textarea" },
+        { id: "signatory", key: "signatory" }
+      ],
+      flex: [
+        { id: "addressee", key: "addressee" },
+        { id: "eventDay", key: "eventDay" },
+        { id: "eventMonth", key: "eventMonth" },
+        { id: "eventYear", key: "eventYear" },
+        { id: "eventWeekday", key: "eventWeekday" },
+        { id: "eventTime", key: "eventTime" },
+        { id: "venue", key: "venue" },
+        { id: "boardCount", key: "boardCount" },
+        { id: "signatory", key: "signatory" }
+      ],
+      ground: [
+        { id: "addressee", key: "groundAddressee" },
+        { id: "eventDay", key: "eventDay" },
+        { id: "eventMonth", key: "eventMonth" },
+        { id: "eventYear", key: "eventYear" },
+        { id: "eventWeekday", key: "eventWeekday" },
+        { id: "eventTime", key: "eventTime" },
+        { id: "reqDay", key: "reqDay" },
+        { id: "reqMonth", key: "reqMonth" },
+        { id: "reqYear", key: "reqYear" },
+        { id: "reqWeekday", key: "reqWeekday" },
+        { id: "venue", key: "groundVenue" },
+        { id: "durationTime", key: "durationTime" },
+        { id: "signatory", key: "signatory" }
+      ]
+    };
+
+    const devDigits = {
+      "0": "०", "1": "१", "2": "२", "3": "३", "4": "४",
+      "5": "५", "6": "६", "7": "७", "8": "८", "9": "९"
+    };
+
+    const devToAsciiDigit = {
+      "०": "0", "१": "1", "२": "2", "३": "3", "४": "4",
+      "५": "5", "६": "6", "७": "7", "८": "8", "९": "9"
+    };
+
+    function normalizeDigits(str) {
+      return (str || "").replace(/[०-९]/g, (ch) => devToAsciiDigit[ch] ?? ch).trim().toLowerCase();
+    }
+
+    function romanWordToDevanagari(rawWord) {
+      const w = rawWord.toLowerCase();
+      if (!/^[a-z]+$/.test(w)) return rawWord;
+
+      const vowelsIndep = {
+        a: "अ", aa: "आ", i: "इ", ee: "ई", ii: "ई",
+        u: "उ", oo: "ऊ", uu: "ऊ", e: "ए", ai: "ऐ", o: "ओ", au: "औ"
+      };
+      const matras = {
+        a: "", aa: "ा", i: "ि", ee: "ी", ii: "ी",
+        u: "ु", oo: "ू", uu: "ू", e: "े", ai: "ै", o: "ो", au: "ौ"
+      };
+      const consonants = [
+        ["ksh", "क्ष"], ["gya", "ज्ञ"], ["dny", "ज्ञ"], ["sh", "श"], ["chh", "छ"],
+        ["kh", "ख"], ["gh", "घ"], ["ch", "च"], ["jh", "झ"], ["th", "थ"],
+        ["dh", "ध"], ["ph", "फ"], ["bh", "भ"], ["ny", "ञ"], ["tr", "त्र"],
+        ["k", "क"], ["g", "ग"], ["j", "ज"], ["t", "त"], ["d", "द"],
+        ["n", "न"], ["p", "प"], ["b", "ब"], ["m", "म"], ["y", "य"],
+        ["r", "र"], ["l", "ल"], ["v", "व"], ["w", "व"], ["s", "स"], ["h", "ह"]
+      ];
+      const vowelKeys = ["aa", "ee", "ii", "oo", "uu", "ai", "au", "a", "i", "u", "e", "o"];
+
+      let out = "";
+      let idx = 0;
+
+      while (idx < w.length) {
+        let matchedCons = null;
+        for (const [lat, dev] of consonants) {
+          if (w.startsWith(lat, idx)) {
+            matchedCons = { lat, dev };
+            break;
+          }
+        }
+
+        if (matchedCons) {
+          idx += matchedCons.lat.length;
+          let matchedVowel = null;
+          for (const vk of vowelKeys) {
+            if (w.startsWith(vk, idx)) {
+              matchedVowel = vk;
+              break;
+            }
+          }
+          if (matchedVowel) {
+            out += matchedCons.dev + matras[matchedVowel];
+            idx += matchedVowel.length;
+          } else if (idx < w.length) {
+            out += matchedCons.dev + "्";
+          } else {
+            out += matchedCons.dev;
+          }
+          continue;
+        }
+
+        let matchedV = null;
+        for (const vk of vowelKeys) {
+          if (w.startsWith(vk, idx)) {
+            matchedV = vk;
+            break;
+          }
+        }
+        if (matchedV) {
+          out += vowelsIndep[matchedV];
+          idx += matchedV.length;
+        } else {
+          out += w[idx];
+          idx += 1;
+        }
+      }
+
+      return out;
+    }
+
+    function transliterateText(text) {
+      return text
+        .replace(/[0-9]/g, (d) => devDigits[d] ?? d)
+        .replace(/[A-Za-z]+/g, (m) => romanWordToDevanagari(m));
+    }
+
+    function attachDevButtons(container) {
+      container.querySelectorAll(".btn-dev").forEach((btn) => {
+        if (btn.dataset.bound === "true") return;
+        btn.dataset.bound = "true";
+        btn.addEventListener("click", () => {
+          const targetId = btn.getAttribute("data-target");
+          const inputEl = document.getElementById(targetId);
+          if (inputEl && inputEl.value.trim()) {
+            inputEl.value = transliterateText(inputEl.value);
+            render();
+          }
+        });
+      });
+    }
+
+    function getLang() {
+      return letterLangEl.value || "mr";
+    }
+
+    function syncStaticUiLabels() {
+      const lang = getLang();
+      const s = uiStrings[lang];
+      document.documentElement.lang = s.htmlLang;
+
+      document.getElementById("panelTitle").textContent = s.title;
+      document.getElementById("panelSubtitle").textContent = s.subtitle;
+      document.getElementById("langLabel").textContent = s.langLabel;
+      document.getElementById("typeLabel").textContent = s.typeLabel;
+      document.getElementById("logoLabel").textContent = s.logoLabel;
+      document.getElementById("logoHint").innerHTML = s.logoHint;
+      document.getElementById("dateSectionLabel").textContent = s.dateSectionLabel;
+
+      document.getElementById("letterDay").placeholder = s.dayPh;
+      document.getElementById("letterMonth").placeholder = s.monthPh;
+      document.getElementById("letterYear").placeholder = s.yearPh;
+
+      document.querySelectorAll(".panel .btn-dev").forEach((b) => {
+        b.textContent = s.devBtn;
+      });
+
+      downloadPdfTopBtn.textContent = s.pdfTop;
+      downloadPdfBottomBtn.textContent = s.pdfBottom;
+      clearFieldsBtn.textContent = s.clearBtn;
+
+      const selectedType = letterTypeEl.value;
+      Array.from(letterTypeEl.options).forEach((opt) => {
+        opt.textContent = s.types[opt.value];
+      });
+      letterTypeEl.value = selectedType;
+    }
+
+    function buildFormInputs(previousLang = null) {
+      const lang = getLang();
+      const s = uiStrings[lang];
+      const type = letterTypeEl.value;
+      const fields = fieldConfigs[type];
+
+      const savedValues = {};
+      dynamicFieldsEl.querySelectorAll("input, textarea").forEach((el) => {
+        savedValues[el.id] = el.value;
+      });
+
+      const prevDefaultSignatory = previousLang
+        ? DEFAULT_SIGNATORY_BY_LANG[previousLang]
+        : DEFAULT_SIGNATORY_BY_LANG[lang];
+
+      dynamicFieldsEl.innerHTML = fields.map((f) => {
+        const meta = s.fields[f.key] || { label: f.id, placeholder: "" };
+        let prevVal = savedValues[f.id] ?? "";
+        if (f.id === "signatory") {
+          if (
+            prevVal === "" ||
+            prevVal === prevDefaultSignatory ||
+            Object.values(DEFAULT_SIGNATORY_BY_LANG).includes(prevVal)
+          ) {
+            prevVal = DEFAULT_SIGNATORY_BY_LANG[lang];
+          }
+        }
+
+        if (f.type === "textarea") {
+          return `
+            <div class="form-group">
+              <label for="${f.id}">${meta.label}</label>
+              <div class="textarea-with-btn">
+                <textarea id="${f.id}" placeholder="${meta.placeholder}">${escapeHtml(prevVal)}</textarea>
+                <div class="textarea-btn-row"><button type="button" class="btn-dev" data-target="${f.id}">${s.devBtn}</button></div>
+              </div>
+            </div>
+          `;
+        }
+        return `
+          <div class="form-group">
+            <label for="${f.id}">${meta.label}</label>
+            <div class="input-with-btn">
+              <input type="text" id="${f.id}" placeholder="${meta.placeholder}" value="${escapeHtml(prevVal)}" />
+              <button type="button" class="btn-dev" data-target="${f.id}" title="देवनागरीत बदला">${s.devBtn}</button>
+            </div>
+          </div>
+        `;
+      }).join("");
+
+      dynamicFieldsEl.querySelectorAll("input, textarea").forEach((el) => {
+        el.addEventListener("input", render);
+      });
+
+      attachDevButtons(dynamicFieldsEl);
+    }
+
+    function val(id) {
+      const el = document.getElementById(id);
+      return el ? el.value.trim() : "";
+    }
+
+    function escapeHtml(str) {
+      return String(str ?? "")
+        .replace(/&/g, "&amp;")
+        .replace(/</g, "&lt;")
+        .replace(/>/g, "&gt;")
+        .replace(/"/g, "&quot;");
+    }
+
+    function blankOrValue(id, extraClass = "") {
+      const v = val(id);
+      if (v) {
+        return `<span class="filled-val">${escapeHtml(v)}</span>`;
+      }
+      return `<span class="blank-fill ${extraClass}" aria-hidden="true"></span>`;
+    }
+
+    function dateBlock(dayId, monthId, yearId) {
+      const d = blankOrValue(dayId, "short");
+      const m = blankOrValue(monthId, "short");
+      const rawYear = val(yearId);
+      const y = rawYear
+        ? `<span class="filled-val">${escapeHtml(rawYear)}</span>`
+        : `<span class="blank-fill short" aria-hidden="true"></span>`;
+      return `${d} / ${m} / ${y}`;
+    }
+
+    function renderLogoHeader() {
+      const lang = getLang();
+      const s = uiStrings[lang];
+      const imgHtml = customLogoDataUrl
+        ? `<img src="${customLogoDataUrl}" alt="Logo" class="logo-img visible" />`
+        : "";
+
+      return `
+        <header class="logo-header">
+          <div class="logo-lockup">
+            ${imgHtml}
+            <div class="jai-shri-mataji">${s.emblem}</div>
+          </div>
+        </header>
+      `;
+    }
+
+    function renderRouteLines() {
+      const routeRaw = val("routeText");
+      if (routeRaw) {
+        const lines = routeRaw.split(/\n/).filter((l) => l.trim().length > 0);
+        if (lines.length > 0) {
+          return lines.map((l) => {
+            return `<div class="route-line has-value">${escapeHtml(l)}</div>`;
+          }).join("");
+        }
+      }
+      return `<div class="route-line"></div>`;
+    }
+
+    function renderSpeakerLetter() {
+      const lang = getLang();
+      const letterDate = dateBlock("letterDay", "letterMonth", "letterYear");
+      const evDate = dateBlock("eventDay", "eventMonth", "eventYear");
+      const spFrom = dateBlock("speakerFromDay", "speakerFromMonth", "speakerFromYear");
+      const spTo = dateBlock("speakerToDay", "speakerToMonth", "speakerToYear");
+      const rlDate = dateBlock("rallyDay", "rallyMonth", "rallyYear");
+      const routeHtml = renderRouteLines();
+
+      if (lang === "hi") {
+        return `
+          ${renderLogoHeader()}
+          <div class="meta-row">
+            <div></div>
+            <div><strong>दिनांक:</strong> ${letterDate}</div>
+          </div>
+
+          <div class="to-block">
+            <div><strong>प्रति,</strong></div>
+            <div>मा. पुलिस निरीक्षक महोदय,</div>
+            <div>पुलिस स्टेशन: ${blankOrValue("policeStation", "wide")}</div>
+            <div>${blankOrValue("policeAddress", "wide")}</div>
+          </div>
+
+          <div class="applicant-line">आवेदक: सहजयोग परिवार</div>
+          <div class="subject-line">विषय: स्पीकर अनुमति व रैली अनुमति प्रदान करने के संबंध में।</div>
+
+          <p class="body-para">महोदय,</p>
+
+          <p class="body-para">
+            उपरोक्त विषय के अनुसार विनम्र निवेदन है कि हमारे शहर / गांव में दिनांक ${evDate}, वार ${blankOrValue("eventWeekday")}, सायं ${blankOrValue("eventTime", "short")} बजे परमपूज्य श्रीमाताजी निर्मलादेवी प्रणीत सहजयोग ध्यानधारणा व आत्मसाक्षात्कार का कार्यक्रम हमारे शहर / गांव के ${blankOrValue("venue", "wide")} स्थान पर आयोजित किया गया है।
+          </p>
+
+          <p class="body-para">
+            अतः हमें हमारे शहर / गांव में दिनांक ${spFrom} से दिनांक ${spTo} तक स्पीकर अनुमति प्रदान की जाए।
+          </p>
+
+          <p class="body-para">
+            साथ ही दिनांक ${rlDate}, वार ${blankOrValue("rallyWeekday")}, समय ${blankOrValue("rallyTime")} बजे से हमारे शहर से परमपूज्य श्रीमाताजी निर्मलादेवी के चित्र की शोभायात्रा / रैली निकाली जाएगी। इसका मार्ग निम्नानुसार है।
+          </p>
+
+          <div class="route-box">
+            <div class="route-title">शोभायात्रा / रैली का मार्ग:</div>
+            ${routeHtml}
+          </div>
+
+          <p class="body-para">
+            अतः हमें स्पीकर व रैली अनुमति प्रदान करने की कृपा करें, यह विनम्र निवेदन है।
+          </p>
+
+          <div class="footer-block">
+            <div class="website-line">वेबसाइट: www.sahajayoga.org</div>
+            <div class="sign-block">
+              <div><strong>भवदीय / आपका विश्वासू,</strong></div>
+              <div class="sign-lines">
+                <div>${blankOrValue("signatory", "wide")}</div>
+              </div>
+              <div style="margin-top: 6px;"><strong>सहजयोग परिवार</strong></div>
+            </div>
+          </div>
+        `;
+      }
+
+      if (lang === "en") {
+        return `
+          ${renderLogoHeader()}
+          <div class="meta-row">
+            <div></div>
+            <div><strong>Date:</strong> ${letterDate}</div>
+          </div>
+
+          <div class="to-block">
+            <div><strong>To,</strong></div>
+            <div>The Police Inspector,</div>
+            <div>Police Station: ${blankOrValue("policeStation", "wide")}</div>
+            <div>${blankOrValue("policeAddress", "wide")}</div>
+          </div>
+
+          <div class="applicant-line">Applicant: Sahaja Yoga Family</div>
+          <div class="subject-line">Subject: Request for Loudspeaker and Procession / Rally Permission.</div>
+
+          <p class="body-para">Respected Sir/Madam,</p>
+
+          <p class="body-para">
+            With reference to the subject cited above, we respectfully request that on Date ${evDate}, Day ${blankOrValue("eventWeekday")}, at ${blankOrValue("eventTime", "short")} in the evening, a Sahaja Yoga meditation and self-realization program founded by Param Pujya Shri Mataji Nirmala Devi is organized at ${blankOrValue("venue", "wide")} in our city/village.
+          </p>
+
+          <p class="body-para">
+            Therefore, kindly grant us loudspeaker permission in our city/village from Date ${spFrom} to Date ${spTo}.
+          </p>
+
+          <p class="body-para">
+            Furthermore, on Date ${rlDate}, Day ${blankOrValue("rallyWeekday")}, starting at ${blankOrValue("rallyTime")}, a procession / rally with the photograph of Param Pujya Shri Mataji Nirmala Devi will proceed through our city. The route is as follows.
+          </p>
+
+          <div class="route-box">
+            <div class="route-title">Procession / Rally Route:</div>
+            ${routeHtml}
+          </div>
+
+          <p class="body-para">
+            Kindly grant us loudspeaker and rally permission, this is our humble request.
+          </p>
+
+          <div class="footer-block">
+            <div class="website-line">Website: www.sahajayoga.org</div>
+            <div class="sign-block">
+              <div><strong>Yours faithfully,</strong></div>
+              <div class="sign-lines">
+                <div>${blankOrValue("signatory", "wide")}</div>
+              </div>
+              <div style="margin-top: 6px;"><strong>Sahaja Yoga Family</strong></div>
+            </div>
+          </div>
+        `;
+      }
+
+      return `
+        ${renderLogoHeader()}
+        <div class="meta-row">
+          <div></div>
+          <div><strong>दिनांक:</strong> ${letterDate}</div>
+        </div>
+
+        <div class="to-block">
+          <div><strong>प्रति,</strong></div>
+          <div>मा. पोलीस निरीक्षक साहेब,</div>
+          <div>पोलीस स्टेशन: ${blankOrValue("policeStation", "wide")}</div>
+          <div>${blankOrValue("policeAddress", "wide")}</div>
+        </div>
+
+        <div class="applicant-line">अर्जदार: सहजयोग परिवार</div>
+        <div class="subject-line">विषय: स्पीकर परवाना व रॅली परवाना मिळण्याबाबत.</div>
+
+        <p class="body-para">महोदय,</p>
+
+        <p class="body-para">
+          वरील विषयास अनुसरून नम्रपणे विनंती अर्ज करतो की, आपल्या शहरामध्ये / गावामध्ये दिनांक ${evDate}, वार ${blankOrValue("eventWeekday")}, सायंकाळी ${blankOrValue("eventTime", "short")} वाजता परमपूज्य श्रीमाताजी निर्मलादेवी प्रणीत सहजयोग ध्यानधारणा व आत्मसाक्षात्काराचा कार्यक्रम आपल्या शहरातील / गावातील ${blankOrValue("venue", "wide")} या ठिकाणी आयोजित केला आहे.
+        </p>
+
+        <p class="body-para">
+          तरी आम्हाला आपल्या शहरातून / गावातून दिनांक ${spFrom} ते दिनांक ${spTo} पर्यंत स्पीकर परवानगी मिळावी.
+        </p>
+
+        <p class="body-para">
+          तसेच दिनांक ${rlDate}, वार ${blankOrValue("rallyWeekday")}, वेळ ${blankOrValue("rallyTime")} वाजल्यापासून आपल्या शहरातून परमपूज्य श्रीमाताजी निर्मलादेवी यांच्या छायाचित्राच्या प्रतिमेची शोभायात्रा / दिंडी निघणार आहे. त्याचा मार्ग पुढीलप्रमाणे आहे.
+        </p>
+
+        <div class="route-box">
+          <div class="route-title">शोभायात्रा / दिंडीचा मार्ग:</div>
+          ${routeHtml}
+        </div>
+
+        <p class="body-para">
+          तरी आम्हाला स्पीकर व रॅली परवाना मिळावा, ही नम्र विनंती.
+        </p>
+
+        <div class="footer-block">
+          <div class="website-line">संकेतस्थळ: www.sahajayoga.org</div>
+          <div class="sign-block">
+            <div><strong>आपला विश्वासू,</strong></div>
+            <div class="sign-lines">
+              <div>${blankOrValue("signatory", "wide")}</div>
+            </div>
+            <div style="margin-top: 6px;"><strong>सहजयोग परिवार</strong></div>
+          </div>
+        </div>
+      `;
+    }
+
+    function renderFlexLetter() {
+      const lang = getLang();
+      const letterDate = dateBlock("letterDay", "letterMonth", "letterYear");
+      const evDate = dateBlock("eventDay", "eventMonth", "eventYear");
+
+      if (lang === "hi") {
+        return `
+          <div class="to-block" style="margin-bottom: 6px;">
+            <div><strong>प्रति,</strong></div>
+            <div>मा. ${blankOrValue("addressee", "wide")}</div>
+          </div>
+
+          ${renderLogoHeader()}
+
+          <div class="meta-row">
+            <div><strong>आवेदक :</strong> सहजयोग परिवार</div>
+            <div><strong>दिनांक :</strong> ${letterDate}</div>
+          </div>
+
+          <div class="subject-line">विषय : डिजिटल बोर्ड लगाने की अनुमति प्रदान करने के संबंध में...</div>
+
+          <p class="body-para">महोदय,</p>
+
+          <p class="body-para">
+            उपरोक्त विषय के अनुसार विनम्र निवेदन है कि हमारे शहर / गांव में दि. ${evDate} वार : ${blankOrValue("eventWeekday")} सायं. ${blankOrValue("eventTime", "short")} बजे परमपूज्य श्रीमाताजी निर्मलादेवी प्रणीत, सहजयोग ध्यान धारणा व आत्मसाक्षात्कार का कार्यक्रम हमारे शहर / गांव के ${blankOrValue("venue", "wide")} स्थान पर आयोजित किया गया है। अतः हमें हमारे शहर / गांव में परमपूज्य श्रीमाताजी निर्मलादेवी के ${blankOrValue("boardCount", "short")} डिजिटल बोर्ड लगाने की अनुमति प्रदान की जाए, यह निवेदन है।
+          </p>
+
+          <div class="footer-block">
+            <div class="website-line">हमारी वेबसाइट : www.sahajayoga.org</div>
+            <div class="sign-block">
+              <div><strong>भवदीय / आपका विश्वासू,</strong></div>
+              <div class="sign-lines">
+                <div>${blankOrValue("signatory", "wide")}</div>
+              </div>
+            </div>
+          </div>
+        `;
+      }
+
+      if (lang === "en") {
+        return `
+          <div class="to-block" style="margin-bottom: 6px;">
+            <div><strong>To,</strong></div>
+            <div>${blankOrValue("addressee", "wide")}</div>
+          </div>
+
+          ${renderLogoHeader()}
+
+          <div class="meta-row">
+            <div><strong>Applicant :</strong> Sahaja Yoga Family</div>
+            <div><strong>Date :</strong> ${letterDate}</div>
+          </div>
+
+          <div class="subject-line">Subject : Request for Permission to Display Digital Boards / Flex...</div>
+
+          <p class="body-para">Respected Sir/Madam,</p>
+
+          <p class="body-para">
+            With reference to the subject cited above, we respectfully request that on Date ${evDate}, Day : ${blankOrValue("eventWeekday")} at ${blankOrValue("eventTime", "short")} in the evening, a Sahaja Yoga meditation and self-realization program founded by Param Pujya Shri Mataji Nirmala Devi is organized at ${blankOrValue("venue", "wide")} in our city/village. Therefore, kindly grant us permission to display ${blankOrValue("boardCount", "short")} digital boards of Param Pujya Shri Mataji Nirmala Devi in our city/village.
+          </p>
+
+          <div class="footer-block">
+            <div class="website-line">Website : www.sahajayoga.org</div>
+            <div class="sign-block">
+              <div><strong>Yours faithfully,</strong></div>
+              <div class="sign-lines">
+                <div>${blankOrValue("signatory", "wide")}</div>
+              </div>
+            </div>
+          </div>
+        `;
+      }
+
+      return `
+        <div class="to-block" style="margin-bottom: 6px;">
+          <div><strong>प्रति,</strong></div>
+          <div>मा. ${blankOrValue("addressee", "wide")}</div>
+        </div>
+
+        ${renderLogoHeader()}
+
+        <div class="meta-row">
+          <div><strong>अर्जदार :</strong> सहजयोग परिवार</div>
+          <div><strong>दिनांकः</strong> ${letterDate}</div>
+        </div>
+
+        <div class="subject-line">विषय : डिजीटल बोर्ड लावणे परवानगी मिळणेबाबत...</div>
+
+        <p class="body-para">महोदय,</p>
+
+        <p class="body-para">
+          वरील विषयास अनुसरून कारणे विनंती अर्ज करतो की, आपल्या शहरामध्ये / गावामध्ये दि. ${evDate} वारः ${blankOrValue("eventWeekday")} सायं. ${blankOrValue("eventTime", "short")} वा. परमपूज्य श्रीमाताजी निर्मलादेवी प्रणित, सहजयोग ध्यान धारणा व आत्मसाक्षात्काराचा कार्यक्रम आपल्या शहरातील / गावातील ${blankOrValue("venue", "wide")} याठिकाणी आयोजित केलेला आहे. तरी आम्हाला आपल्या शहरामध्ये / गावामध्ये परमपूज्य श्रीमाताजी निर्मलादेवी यांचे ${blankOrValue("boardCount", "short")} डिजीटल बोर्ड लावण्यास परवानगी मिळावी, ही विनंती.
+        </p>
+
+        <div class="footer-block">
+          <div class="website-line">आमचे संकेतस्थळ : www.sahajayoga.org</div>
+          <div class="sign-block">
+            <div><strong>आपला विश्वासू,</strong></div>
+            <div class="sign-lines">
+              <div>${blankOrValue("signatory", "wide")}</div>
+            </div>
+          </div>
+        </div>
+      `;
+    }
+
+    function renderGroundLetter() {
+      const lang = getLang();
+      const letterDate = dateBlock("letterDay", "letterMonth", "letterYear");
+      const evDate = dateBlock("eventDay", "eventMonth", "eventYear");
+      const reqDate = dateBlock("reqDay", "reqMonth", "reqYear");
+
+      if (lang === "hi") {
+        return `
+          <div class="to-block" style="margin-bottom: 6px;">
+            <div><strong>प्रति,</strong></div>
+            <div>मा. ${blankOrValue("addressee", "wide")}</div>
+          </div>
+
+          ${renderLogoHeader()}
+
+          <div class="meta-row">
+            <div><strong>आवेदक :</strong> सहजयोग परिवार</div>
+            <div><strong>दिनांक :</strong> ${letterDate}</div>
+          </div>
+
+          <div class="subject-line">
+            विषय : आध्यात्मिक कार्यक्रम हेतु स्कूल / कॉलेज / ग्राम पंचायत / नगर पालिका / नगर निगम / ट्रस्ट / कार्यालय / खुला मैदान / हॉल उपलब्ध कराने के संबंध में...
+          </div>
+
+          <p class="body-para">महोदय,</p>
+
+          <p class="body-para">
+            उपरोक्त विषय के अनुसार विनम्र निवेदन है कि हमारे शहर / गांव में दि. ${evDate} वार : ${blankOrValue("eventWeekday")} सायं. ${blankOrValue("eventTime", "short")} बजे परमपूज्य श्रीमाताजी निर्मलादेवी प्रणीत, सहजयोग ध्यान धारणा व आत्मसाक्षात्कार का कार्यक्रम आयोजित किया जाना है। अतः हमें दि. ${reqDate} वार : ${blankOrValue("reqWeekday")} स्थान : ${blankOrValue("venue", "wide")} उपलब्ध कराया जाए, यह विनम्र निवेदन है।
+          </p>
+
+          <div style="margin-top: 12px;">
+            <strong>समय :</strong> ${blankOrValue("durationTime")}
+          </div>
+
+          <div class="footer-block">
+            <div class="website-line">हमारी वेबसाइट : www.sahajayoga.org</div>
+            <div class="sign-block">
+              <div><strong>भवदीय / आपका विश्वासू,</strong></div>
+              <div class="sign-lines">
+                <div>${blankOrValue("signatory", "wide")}</div>
+              </div>
+            </div>
+          </div>
+        `;
+      }
+
+      if (lang === "en") {
+        return `
+          <div class="to-block" style="margin-bottom: 6px;">
+            <div><strong>To,</strong></div>
+            <div>${blankOrValue("addressee", "wide")}</div>
+          </div>
+
+          ${renderLogoHeader()}
+
+          <div class="meta-row">
+            <div><strong>Applicant :</strong> Sahaja Yoga Family</div>
+            <div><strong>Date :</strong> ${letterDate}</div>
+          </div>
+
+          <div class="subject-line">
+            Subject : Request for School / College / Gram Panchayat / Municipality / Municipal Corporation / Trust / Office / Open Ground / Hall for Spiritual Program...
+          </div>
+
+          <p class="body-para">Respected Sir/Madam,</p>
+
+          <p class="body-para">
+            With reference to the subject cited above, we respectfully request that on Date ${evDate}, Day : ${blankOrValue("eventWeekday")} at ${blankOrValue("eventTime", "short")} in the evening, a Sahaja Yoga meditation and self-realization program founded by Param Pujya Shri Mataji Nirmala Devi is to be held. Therefore, kindly make available on Date ${reqDate}, Day : ${blankOrValue("reqWeekday")} Venue : ${blankOrValue("venue", "wide")}.
+          </p>
+
+          <div style="margin-top: 12px;">
+            <strong>Time :</strong> ${blankOrValue("durationTime")}
+          </div>
+
+          <div class="footer-block">
+            <div class="website-line">Website : www.sahajayoga.org</div>
+            <div class="sign-block">
+              <div><strong>Yours faithfully,</strong></div>
+              <div class="sign-lines">
+                <div>${blankOrValue("signatory", "wide")}</div>
+              </div>
+            </div>
+          </div>
+        `;
+      }
+
+      return `
+        <div class="to-block" style="margin-bottom: 6px;">
+          <div><strong>प्रति,</strong></div>
+          <div>मा. ${blankOrValue("addressee", "wide")}</div>
+        </div>
+
+        ${renderLogoHeader()}
+
+        <div class="meta-row">
+          <div><strong>अर्जदार :</strong> सहजयोग परिवार</div>
+          <div><strong>दिनांकः</strong> ${letterDate}</div>
+        </div>
+
+        <div class="subject-line">
+          विषय : आध्यात्मिक कार्यक्रमासाठी शाळेचे / कॉलेजचे / ग्रामपंचायत / नगरपालिकेचे / महानगरपालिकेचे, धर्मादाय ट्रस्टचे / कार्यालय / मोकळे मैदान / हॉल मिळणेबाबत...
+        </div>
+
+        <p class="body-para">महोदय,</p>
+
+        <p class="body-para">
+          वरील विषयास अनुसरून कारणे विनंती अर्ज करतो की, आपल्या शहरामध्ये / गावामध्ये दि. ${evDate} वार : ${blankOrValue("eventWeekday")} सायं. ${blankOrValue("eventTime", "short")} वा. परमपूज्य श्रीमाताजी निर्मलादेवी प्रणित, सहजयोग ध्यान धारणा व आत्मसाक्षात्काराचा कार्यक्रम घेणे आहे. तरी आम्हाला दि. ${reqDate} वार : ${blankOrValue("reqWeekday")} ठिकाण : ${blankOrValue("venue", "wide")} मिळावे, ही नम्र विनंती.
+        </p>
+
+        <div style="margin-top: 12px;">
+          <strong>वेळ :</strong> ${blankOrValue("durationTime")}
+        </div>
+
+        <div class="footer-block">
+          <div class="website-line">आमचे संकेतस्थळ : www.sahajayoga.org</div>
+          <div class="sign-block">
+            <div><strong>आपला विश्वासू,</strong></div>
+            <div class="sign-lines">
+              <div>${blankOrValue("signatory", "wide")}</div>
+            </div>
+          </div>
+        </div>
+      `;
+    }
+
+    function renderLetterHtmlForData(lang, type, dataObj, logoUrl) {
+      const prevLang = letterLangEl.value;
+      const prevType = letterTypeEl.value;
+      const prevLogo = customLogoDataUrl;
+
+      const tempInputs = {};
+      document.querySelectorAll(".panel input[type='text'], .panel textarea").forEach((el) => {
+        tempInputs[el.id] = el.value;
+      });
+
+      letterLangEl.value = lang || "mr";
+      letterTypeEl.value = type || "speaker";
+      customLogoDataUrl = logoUrl || "";
+
+      const applyMap = (mapObj) => {
+        Object.entries(mapObj || {}).forEach(([k, v]) => {
+          const el = document.getElementById(k);
+          if (el) el.value = v;
+        });
+      };
+
+      applyMap(dataObj?.letterDate);
+      buildFormInputs();
+      applyMap(dataObj?.fields);
+
+      let html = "";
+      if (letterTypeEl.value === "speaker") html = renderSpeakerLetter();
+      else if (letterTypeEl.value === "flex") html = renderFlexLetter();
+      else html = renderGroundLetter();
+
+      letterLangEl.value = prevLang;
+      letterTypeEl.value = prevType;
+      customLogoDataUrl = prevLogo;
+      applyMap(tempInputs);
+      buildFormInputs();
+      applyMap(tempInputs);
+      render();
+
+      return html;
+    }
+
+    function render() {
+      const type = letterTypeEl.value;
+      if (type === "speaker") {
+        previewEl.innerHTML = renderSpeakerLetter();
+      } else if (type === "flex") {
+        previewEl.innerHTML = renderFlexLetter();
+      } else {
+        previewEl.innerHTML = renderGroundLetter();
+      }
+    }
+
+    function collectCurrentFormSnapshot() {
+      const fields = {};
+      dynamicFieldsEl.querySelectorAll("input, textarea").forEach((el) => {
+        fields[el.id] = el.value.trim();
+      });
+      const letterDate = {
+        letterDay: val("letterDay"),
+        letterMonth: val("letterMonth"),
+        letterYear: val("letterYear")
+      };
+      const eventMonth = fields.eventMonth || letterDate.letterMonth || "";
+      const eventYear = fields.eventYear || letterDate.letterYear || "";
+      const dateStr = [
+        fields.eventDay || letterDate.letterDay,
+        eventMonth,
+        eventYear
+      ].filter(Boolean).join("/");
+
+      return {
+        lang: getLang(),
+        letter_type: letterTypeEl.value,
+        letter_date_text: dateStr,
+        event_day: fields.eventDay || letterDate.letterDay || "",
+        event_month: eventMonth,
+        event_year: eventYear,
+        police_station: fields.policeStation || "",
+        place_name: fields.venue || "",
+        centre_location_pin: centreLocationPinEl.value.trim(),
+        centre_address: centreAddressEl.value.trim(),
+        centre_contact: centreContactEl.value.trim(),
+        form_data: {
+          letterDate,
+          fields,
+          establishedCentre: {
+            locationPin: centreLocationPinEl.value.trim(),
+            address: centreAddressEl.value.trim(),
+            contact: centreContactEl.value.trim()
+          }
+        }
+      };
+    }
+
+    async function generatePdfBlobFromElement(element) {
+      if (!window.html2pdf) {
+        throw new Error("html2pdf library not loaded.");
+      }
+      const worker = window.html2pdf()
+        .set({
+          margin: [8, 8, 8, 8],
+          filename: "permission-letter.pdf",
+          image: { type: "jpeg", quality: 0.96 },
+          html2canvas: { scale: 2, useCORS: true },
+          jsPDF: { unit: "mm", format: "a4", orientation: "portrait" }
+        })
+        .from(element);
+      return await worker.outputPdf("blob");
+    }
+
+    async function saveLetterAndPdfToSupabase() {
+      if (!sbClient || !currentSession?.user) {
+        showStatus("कृपया आधी Supabase मध्ये लॉगिन करा.");
+        return;
+      }
+      if (isUserAccessExpired) {
+        showStatus("Your account access has expired.");
+        return;
+      }
+
+      const enteredPassword = window.prompt("Enter Save PDF password:");
+      if (enteredPassword === null) {
+        showStatus("Save PDF cancelled.");
+        return;
+      }
+      if (enteredPassword !== SAVE_PDF_PASSWORD) {
+        showStatus("Invalid Save PDF password.");
+        return;
+      }
+
+      saveSupabaseTopBtn.disabled = true;
+      saveSupabaseBottomBtn.disabled = true;
+      showStatus("PDF तयार करून Supabase मध्ये सेव्ह होत आहे...");
+
+      try {
+        const snapshot = collectCurrentFormSnapshot();
+        const pdfBlob = await generatePdfBlobFromElement(previewEl);
+        const uid = currentSession.user.id;
+        const volunteerEmail = currentSession.user.email || "";
+        const fileName = `permission-${Date.now()}.pdf`;
+        const filePath = `${uid}/${fileName}`;
+
+        const uploadRes = await sbClient.storage
+          .from(PDF_BUCKET)
+          .upload(filePath, pdfBlob, {
+            contentType: "application/pdf",
+            upsert: false
+          });
+
+        if (uploadRes.error) {
+          throw new Error(uploadRes.error.message);
+        }
+
+        const { data: urlData } = sbClient.storage
+          .from(PDF_BUCKET)
+          .getPublicUrl(filePath);
+
+        const insertRes = await sbClient
+          .from("permission_letters")
+          .insert({
+            user_id: uid,
+            volunteer_email: volunteerEmail,
+            lang: snapshot.lang,
+            letter_type: snapshot.letter_type,
+            letter_date_text: snapshot.letter_date_text,
+            event_day: snapshot.event_day,
+            event_month: snapshot.event_month,
+            event_year: snapshot.event_year,
+            police_station: snapshot.police_station,
+            place_name: snapshot.place_name,
+            centre_location_pin: snapshot.centre_location_pin,
+            centre_address: snapshot.centre_address,
+            centre_contact: snapshot.centre_contact,
+            pdf_path: filePath,
+            pdf_url: urlData?.publicUrl || "",
+            form_data: snapshot.form_data
+          })
+          .select()
+          .single();
+
+        if (insertRes.error) {
+          throw new Error(insertRes.error.message);
+        }
+
+        showStatus("PDF आणि माहिती Supabase मध्ये यशस्वीरित्या सेव्ह झाली.");
+        await fetchAndRenderRecords({});
+      } catch (err) {
+        showStatus("सेव्ह करताना त्रुटी: " + (err?.message || "Unknown error"));
+      } finally {
+        saveSupabaseTopBtn.disabled = false;
+        saveSupabaseBottomBtn.disabled = false;
+      }
+    }
+
+    async function addEstablishedCentreToSupabase() {
+      if (!sbClient || !currentSession?.user) {
+        showTableStatus("कृपया Supabase मध्ये लॉगिन करा.");
+        return;
+      }
+      if (isUserAccessExpired) {
+        showTableStatus("Your account access has expired.");
+        return;
+      }
+
+      const pin = centreLocationPinEl.value.trim();
+      const addr = centreAddressEl.value.trim();
+      const contact = centreContactEl.value.trim();
+
+      if (!pin && !addr && !contact) {
+        showTableStatus("कृपया Location Pin, Centre Address किंवा Centre Contact भरा.");
+        return;
+      }
+
+      addCentreToSupabaseBtn.disabled = true;
+      showTableStatus("स्थापित केंद्राची माहिती Supabase मध्ये सेव्ह होत आहे...");
+
+      try {
+        const snapshot = collectCurrentFormSnapshot();
+        const uid = currentSession.user.id;
+        const volunteerEmail = currentSession.user.email || "";
+
+        const { error } = await sbClient
+          .from("permission_letters")
+          .insert({
+            user_id: uid,
+            volunteer_email: volunteerEmail,
+            lang: snapshot.lang,
+            letter_type: snapshot.letter_type,
+            letter_date_text: snapshot.letter_date_text,
+            event_day: snapshot.event_day,
+            event_month: snapshot.event_month,
+            event_year: snapshot.event_year,
+            police_station: snapshot.police_station,
+            place_name: snapshot.place_name,
+            centre_location_pin: pin,
+            centre_address: addr,
+            centre_contact: contact,
+            form_data: {
+              ...snapshot.form_data,
+              establishedCentre: {
+                locationPin: pin,
+                address: addr,
+                contact: contact
+              }
+            }
+          });
+
+        if (error) {
+          throw new Error(error.message);
+        }
+
+        showTableStatus("स्थापित केंद्राची माहिती Supabase मध्ये सेव्ह झाली.");
+        await fetchAndRenderRecords({});
+      } catch (err) {
+        showTableStatus("सेव्ह करताना त्रुटी: " + (err?.message || "Unknown error"));
+      } finally {
+        addCentreToSupabaseBtn.disabled = false;
+      }
+    }
+
+    function getReceivedPermissionMeta(row) {
+      const recObj = row?.form_data?.receivedPermission || {};
+      return {
+        url: recObj.url || row.received_permission_url || "",
+        name: recObj.name || row.received_permission_name || "Received Permission",
+        path: recObj.path || row.received_permission_path || ""
+      };
+    }
+
+    async function handleReceivedPermissionUpload(recordId, file) {
+      if (!sbClient || !currentSession?.user) {
+        showTableStatus("कृपया Supabase मध्ये लॉगिन करा.");
+        return;
+      }
+      if (!file) return;
+
+      const isPdf = file.type === "application/pdf" || /\.pdf$/i.test(file.name);
+      const isImage = /^image\//i.test(file.type) || /\.(png|jpe?g|webp|gif)$/i.test(file.name);
+
+      if (!isPdf && !isImage) {
+        showTableStatus("केवळ PDF किंवा Image फाइल अपलोड करा.");
+        return;
+      }
+
+      if (file.size > MAX_RECEIVED_BYTES) {
+        showTableStatus("फाइलचा आकार 1 MB पेक्षा जास्त आहे. कमाल आकार 1 MB असावा.");
+        return;
+      }
+
+      const targetRow = loadedRecords.find((r) => String(r.id) === String(recordId));
+      if (!targetRow) return;
+
+      showTableStatus("Received permission अपलोड होत आहे...");
+
+      try {
+        const cleanFileName = file.name.replace(/[^\w.\u0900-\u097F-]+/g, "_");
+        const storagePath = `received-permissions/${recordId}/${Date.now()}_${cleanFileName}`;
+
+        const uploadRes = await sbClient.storage
+          .from(PDF_BUCKET)
+          .upload(storagePath, file, {
+            contentType: file.type || (isPdf ? "application/pdf" : "image/jpeg"),
+            upsert: true
+          });
+
+        if (uploadRes.error) {
+          throw new Error(uploadRes.error.message);
+        }
+
+        const { data: urlData } = sbClient.storage
+          .from(PDF_BUCKET)
+          .getPublicUrl(storagePath);
+
+        const publicUrl = urlData?.publicUrl || "";
+        const updatedFormData = {
+          ...(targetRow.form_data || {}),
+          receivedPermission: {
+            url: publicUrl,
+            path: storagePath,
+            name: file.name,
+            mime: file.type || "",
+            uploadedAt: new Date().toISOString()
+          }
+        };
+
+        const updateRes = await sbClient
+          .from("permission_letters")
+          .update({
+            form_data: updatedFormData,
+            updated_at: new Date().toISOString()
+          })
+          .eq("id", recordId)
+          .select()
+          .single();
+
+        if (updateRes.error) {
+          throw new Error(updateRes.error.message);
+        }
+
+        showTableStatus("Received permission यशस्वीरित्या सेव्ह झाली.");
+        await fetchAndRenderRecords(getCurrentSearchFilters());
+      } catch (err) {
+        showTableStatus("Received permission अपलोड करताना त्रुटी: " + (err?.message || "Unknown error"));
+      }
+    }
+
+    function filterRecordsLocally(rows, filters) {
+      const mFilter = normalizeDigits(filters.month);
+      const yFilter = normalizeDigits(filters.year);
+      const psFilter = (filters.policeStation || "").trim().toLowerCase();
+      const plFilter = (filters.place || "").trim().toLowerCase();
+
+      return rows.filter((r) => {
+        const rMonth = normalizeDigits(r.event_month || r.form_data?.fields?.eventMonth || r.form_data?.letterDate?.letterMonth || "");
+        const rYear = normalizeDigits(r.event_year || r.form_data?.fields?.eventYear || r.form_data?.letterDate?.letterYear || "");
+        const rPs = (r.police_station || r.form_data?.fields?.policeStation || "").toLowerCase();
+        const rPlace = (r.place_name || r.form_data?.fields?.venue || "").toLowerCase();
+
+        if (mFilter && !rMonth.includes(mFilter)) return false;
+        if (yFilter && !rYear.includes(yFilter)) return false;
+        if (psFilter && !rPs.includes(psFilter)) return false;
+        if (plFilter && !rPlace.includes(plFilter)) return false;
+        return true;
+      });
+    }
+
+    function renderRecordsTable(rows) {
+      if (!rows || rows.length === 0) {
+        recordsTableBody.innerHTML = `
+          <tr>
+            <td colspan="5" style="text-align: center; color: #6b7280;">No matching records found.</td>
+          </tr>
+        `;
+        return;
+      }
+
+      recordsTableBody.innerHTML = rows.map((row) => {
+        const dateDisplay = escapeHtml(row.letter_date_text || "-");
+        const psDisplay = escapeHtml(row.police_station || "-");
+        const placeDisplay = escapeHtml(row.place_name || "-");
+        const recMeta = getReceivedPermissionMeta(row);
+        const inputId = `rec-file-${escapeHtml(row.id)}`;
+
+        const viewHtml = recMeta.url
+          ? `<a class="received-link" href="${escapeHtml(recMeta.url)}" target="_blank" rel="noopener noreferrer">View Received (${escapeHtml(recMeta.name)})</a>`
+          : `<span style="font-size: 0.75rem; color: #6b7280;">Not uploaded yet</span>`;
+
+        return `
+          <tr>
+            <td>${dateDisplay}</td>
+            <td>${psDisplay}</td>
+            <td>${placeDisplay}</td>
+            <td>
+              <button type="button" class="btn-primary btn-sm row-pdf-btn" data-id="${escapeHtml(row.id)}">PDF</button>
+            </td>
+            <td>
+              <div class="received-cell">
+                ${viewHtml}
+                <label class="received-upload-label" for="${inputId}">Upload PDF / Image (≤1MB)</label>
+                <input type="file" id="${inputId}" class="received-file-input row-received-input" data-id="${escapeHtml(row.id)}" accept="application/pdf,image/*" />
+              </div>
+            </td>
+          </tr>
+        `;
+      }).join("");
+
+      recordsTableBody.querySelectorAll(".row-pdf-btn").forEach((btn) => {
+        btn.addEventListener("click", () => {
+          const id = btn.getAttribute("data-id");
+          const rec = loadedRecords.find((item) => String(item.id) === String(id));
+          if (rec) {
+            generatePdfForSavedRecord(rec, btn);
+          }
+        });
+      });
+
+      recordsTableBody.querySelectorAll(".row-received-input").forEach((fileInput) => {
+        fileInput.addEventListener("change", (e) => {
+          const id = fileInput.getAttribute("data-id");
+          const selectedFile = e.target.files?.[0];
+          if (id && selectedFile) {
+            handleReceivedPermissionUpload(id, selectedFile);
+          }
+          fileInput.value = "";
+        });
+      });
+    }
+
+    async function generatePdfForSavedRecord(rec, btnEl) {
+      if (btnEl) btnEl.disabled = true;
+      showTableStatus("PDF तयार होत आहे...");
+
+      try {
+        const tempContainer = document.createElement("div");
+        tempContainer.style.position = "fixed";
+        tempContainer.style.left = "-9999px";
+        tempContainer.style.top = "0";
+        tempContainer.style.width = "210mm";
+        tempContainer.style.background = "#ffffff";
+        tempContainer.style.padding = "14mm 16mm";
+        tempContainer.style.fontFamily = '"Noto Sans Devanagari", system-ui, sans-serif';
+        tempContainer.innerHTML = renderLetterHtmlForData(
+          rec.lang,
+          rec.letter_type,
+          rec.form_data,
+          customLogoDataUrl
+        );
+        document.body.appendChild(tempContainer);
+
+        const safePlace = (rec.place_name || rec.letter_type || "letter")
+          .replace(/[^\w\u0900-\u097F-]+/g, "_")
+          .slice(0, 40);
+        const fileName = `${safePlace || "permission-letter"}.pdf`;
+
+        await window.html2pdf()
+          .set({
+            margin: [8, 8, 8, 8],
+            filename: fileName,
+            image: { type: "jpeg", quality: 0.96 },
+            html2canvas: { scale: 2, useCORS: true },
+            jsPDF: { unit: "mm", format: "a4", orientation: "portrait" }
+          })
+          .from(tempContainer)
+          .save();
+
+        document.body.removeChild(tempContainer);
+        showTableStatus(`PDF तयार झाले: ${fileName}`);
+      } catch (err) {
+        showTableStatus("PDF तयार करताना त्रुटी: " + (err?.message || "Unknown error"));
+      } finally {
+        if (btnEl) btnEl.disabled = false;
+      }
+    }
+
+    async function fetchAndRenderRecords(filters) {
+      if (!sbClient || !currentSession?.user) {
+        showTableStatus("कृपया Supabase मध्ये लॉगिन करा.");
+        return;
+      }
+
+      displayTableBtn.disabled = true;
+      searchRecordsBtn.disabled = true;
+      try {
+        const { data, error } = await sbClient
+          .from("permission_letters")
+          .select("*")
+          .order("created_at", { ascending: false });
+
+        if (error) {
+          throw new Error(error.message);
+        }
+
+        loadedRecords = data || [];
+        const filtered = filterRecordsLocally(loadedRecords, filters);
+        renderRecordsTable(filtered);
+        showTableStatus(`एकूण नोंदी: ${filtered.length}`);
+      } catch (err) {
+        showTableStatus("डेटा लोड करताना त्रुटी: " + (err?.message || "Unknown error"));
+      } finally {
+        displayTableBtn.disabled = false;
+        searchRecordsBtn.disabled = false;
+      }
+    }
+
+    function getCurrentSearchFilters() {
+      return {
+        month: searchMonthEl.value,
+        year: searchYearEl.value,
+        policeStation: searchPoliceStationEl.value,
+        place: searchPlaceEl.value
+      };
+    }
+
+    addCentreToSupabaseBtn.addEventListener("click", addEstablishedCentreToSupabase);
+
+    displayTableBtn.addEventListener("click", () => {
+      fetchAndRenderRecords({});
+    });
+
+    searchRecordsBtn.addEventListener("click", () => {
+      fetchAndRenderRecords(getCurrentSearchFilters());
+    });
+
+    resetSearchBtn.addEventListener("click", () => {
+      searchMonthEl.value = "";
+      searchYearEl.value = "";
+      searchPoliceStationEl.value = "";
+      searchPlaceEl.value = "";
+      fetchAndRenderRecords({});
+    });
+
+    let activeLang = getLang();
+    letterLangEl.addEventListener("change", () => {
+      const prevLang = activeLang;
+      activeLang = getLang();
+      syncStaticUiLabels();
+      buildFormInputs(prevLang);
+      render();
+    });
+
+    letterTypeEl.addEventListener("change", () => {
+      buildFormInputs();
+      render();
+    });
+
+    document.querySelectorAll(".panel input[type='text']").forEach((el) => {
+      el.addEventListener("input", render);
+    });
+
+    attachDevButtons(document.querySelector(".panel"));
+
+    clearFieldsBtn.addEventListener("click", () => {
+      document.querySelectorAll(".panel input[type='text'], .panel textarea").forEach((el) => {
+        el.value = "";
+      });
+      const sigEl = document.getElementById("signatory");
+      if (sigEl) {
+        sigEl.value = DEFAULT_SIGNATORY_BY_LANG[getLang()];
+      }
+      centreLocationPinEl.value = "";
+      centreAddressEl.value = "";
+      centreContactEl.value = "";
+      shareStatusNote.classList.remove("visible");
+      render();
+    });
+
+    const triggerPrint = () => window.print();
+    downloadPdfTopBtn.addEventListener("click", triggerPrint);
+    downloadPdfBottomBtn.addEventListener("click", triggerPrint);
+
+    saveSupabaseTopBtn.addEventListener("click", saveLetterAndPdfToSupabase);
+    saveSupabaseBottomBtn.addEventListener("click", saveLetterAndPdfToSupabase);
+
+    syncStaticUiLabels();
+    buildFormInputs();
+    render();
+  </script>
+</body>
+</html>
